@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import '../styles/additonal-styles/buttons.css';
+
+
+@theme {
+
+    --font-heading: var(--font-inter);
+    --font-sans: var(--font-montserrat);
+
+    /* PRIMARY — COCOA BROWN */
+    --color-primary-50: #F8F7F7;
+    --color-primary-100: #EEECEB;
+    --color-primary-200: #DCD9D8;
+    --color-primary-300: #C2BCBA;
+    --color-primary-400: #978C89;
+    --color-primary-500: #513F3A;
+    --color-primary-600: #493934;
+    --color-primary-700: #3D2F2C;
+    --color-primary-800: #312623;
+    --color-primary-900: #241C1A;
+    --color-primary-950: #181311;
+    --color-primary: #513F3A;
+
+    /* SECONDARY — DUSTY ROSE */
+    --color-secondary-50: #FDFBFB;
+    --color-secondary-100: #FBF5F5;
+    --color-secondary-200: #F7EBEB;
+    --color-secondary-300: #F0DBDB;
+    --color-secondary-400: #E6C2C2;
+    --color-secondary-500: #D59999;
+    --color-secondary-600: #C08A8A;
+    --color-secondary-700: #A07373;
+    --color-secondary-800: #805C5C;
+    --color-secondary-900: #604545;
+    --color-secondary-950: #402E2E;
+    --color-secondary: #D59999;
+
+    /* TERTIARY — PEACH */
+    --color-tertiary-50: #FEFDFC;
+    --color-tertiary-100: #FDFAF8;
+    --color-tertiary-200: #FBF5F1;
+    --color-tertiary-300: #F8EDE7;
+    --color-tertiary-400: #F3E0D6;
+    --color-tertiary-500: #EBCBBA;
+    --color-tertiary-600: #D4B7A7;
+    --color-tertiary-700: #B0988C;
+    --color-tertiary-800: #8D7A70;
+    --color-tertiary-900: #6A5B54;
+    --color-tertiary-950: #473D38;
+    --color-tertiary: #EBCBBA;
+
+    /* QUATERNARY — MAUVE */
+    --color-quaternary-50: #FDFCFC;
+    --color-quaternary-100: #F9F7F8;
+    --color-quaternary-200: #F3EFF1;
+    --color-quaternary-300: #E9E3E7;
+    --color-quaternary-400: #DACED6;
+    --color-quaternary-500: #C1AEBA;
+    --color-quaternary-600: #AE9DA7;
+    --color-quaternary-700: #91828C;
+    --color-quaternary-800: #746870;
+    --color-quaternary-900: #574E54;
+    --color-quaternary-950: #3A3438;
+    --color-quaternary: #C1AEBA;
+
+    /* ───────────── ADDED: the colours that were missing ───────────── */
+
+    /* PAPER — warm off-white for page backgrounds, cards, light buttons (bg-paper, text-paper) */
+    --color-paper-50: #FFFEFD;
+    --color-paper-100: #FEFAF6;
+    --color-paper-200: #FCF5EF;
+    --color-paper-300: #F6EBE1;
+    --color-paper-400: #EEDDCF;
+    --color-paper: #FCF5EF;
+
+    /* STATUS — muted so they sit with the palette (alerts, form errors, badges, toasts) */
+    --color-success-50: #F2F7F3;
+    --color-success-100: #E1EDE4;
+    --color-success-500: #6F9C7E;
+    --color-success-600: #5C8669;
+    --color-success-700: #496A53;
+    --color-success: #6F9C7E;
+
+    --color-warning-50: #FCF7EC;
+    --color-warning-100: #F8EBCB;
+    --color-warning-500: #D4A24C;
+    --color-warning-600: #B98838;
+    --color-warning-700: #8F6A2C;
+    --color-warning: #D4A24C;
+
+    --color-danger-50: #FBF1F0;
+    --color-danger-100: #F4DAD7;
+    --color-danger-500: #C4574F;
+    --color-danger-600: #AA4841;
+    --color-danger-700: #85403A;
+    --color-danger: #C4574F;
+
+    --color-info-50: #F1F5F9;
+    --color-info-100: #DDE7F0;
+    --color-info-500: #7A9AB8;
+    --color-info-600: #64839F;
+    --color-info-700: #4E667D;
+    --color-info: #7A9AB8;
+
+    /* TYPOGRAPHY */
+    --font-sans: "Inter", sans-serif;
+    --font-display: "Poppins", sans-serif;
+
+    /* BRAND RADIUS */
+    --radius-brand: 20px;
+}
+
+
+@layer base {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+    }
+
+    body {
+        font-family: var(--font-sans);
+    }
+}

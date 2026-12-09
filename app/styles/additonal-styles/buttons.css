@@ -1,0 +1,451 @@
+/* =============================================================================
+   button.css  ·  Digital Cake button system   (Tailwind v4 friendly)
+   -----------------------------------------------------------------------------
+   <a class="btn btn-layered btn-primary btn-lg" href="#">Explore our work <span class="btn-arrow">↗</span></a>
+
+   EFFECT   btn-pixel · btn-layered · btn-portfolio · btn-blueprint
+   SIZE     btn-sm · (default) · btn-lg           every size scales fluidly with the screen
+   TONE     btn-primary    ink face, paper text         layers: rose + mauve
+            btn-secondary  rose face, ink text          layers: peach + mauve
+            btn-tertiary   peach face, ink text         layers: rose + mauve   (the default)
+            btn-quaternary mauve face, ink text         layers: rose + peach
+            btn-paper      paper face, ink text         layers: peach + rose
+            btn-outline    transparent face, ink text   layers: peach + mauve
+            (aliases: btn-ink = primary, btn-rose = secondary, btn-peach = tertiary, btn-mauve = quaternary)
+            btn-on-dark    for dark sections
+   LAYOUT   btn-block · btn-block-mobile (full width on phones) · btn-row (wrapping row)
+   EXTRAS   btn-arrow (optional arrow) · btn-flush (no bottom margin on btn-layered)
+
+   COLOURS FROM TAILWIND
+   This file lives in Tailwind's `components` layer, so any utility wins over it:
+        <a class="btn btn-layered bg-primary-500 text-paper">…</a>
+        <a class="btn btn-pixel bg-secondary-300 text-primary-700 border-primary-700">…</a>
+   Layer colours of btn-layered can be changed the same way:
+        <a class="btn btn-layered bg-primary-500 text-paper [--btn-l1:var(--color-tertiary-500)] [--btn-l2:var(--color-secondary-500)]">…</a>
+   (btn-blueprint is an outline button: pick its hover fill with a tone class or
+    [--btn-fill:var(--color-secondary-300)], not with bg-*.)
+
+   Portfolio peek takes up to three thumbnails:
+        <a class="btn btn-portfolio">
+          <i class="btn-thumb" style="--img:url(/work/1.jpg)"></i>
+          <i class="btn-thumb" style="--img:url(/work/2.jpg)"></i>
+          <i class="btn-thumb" style="--img:url(/work/3.jpg)"></i>
+          Explore our work <span class="btn-arrow">↗</span>
+        </a>
+
+   Everything is sized in em, so layers, pixels and thumbnails grow and shrink with the
+   button. Effects play on hover (only on devices that really hover), keyboard focus,
+   press, and whenever [data-play] is set on the element.
+   ============================================================================= */
+
+/* registered so the blueprint outline can be animated; must live outside the layer */
+@property --btn-trace {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer components {
+  :root {
+    /* reads your @theme colours; the hex values are only fallbacks */
+    --btn-primary: var(--color-primary-500, #513f3a);
+    --btn-secondary: var(--color-secondary-500, #d59999);
+    --btn-tertiary: var(--color-tertiary-500, #ebcbba);
+    --btn-quaternary: var(--color-quaternary-500, #c1aeba);
+    --btn-paper: var(--color-paper, #fcf5ef);
+    --btn-spring: cubic-bezier(0.2, 0.85, 0.3, 1.35);
+  }
+
+  /* ---------------------------------------------------------------- base */
+  .btn {
+    --btn-bg: var(--btn-tertiary);
+    --btn-fg: var(--btn-primary);
+    --btn-bd: var(--btn-primary);
+    --btn-l1: var(--btn-secondary); /* btn-layered: middle layer */
+    --btn-l2: var(--btn-quaternary); /* btn-layered: lower layer */
+    --btn-fs: clamp(0.9rem, 0.86rem + 0.2vw, 1rem); /* fluid font size = fluid button */
+    --btn-h: 3.3em;
+    --btn-px: 1.35em;
+    --btn-r: 0.6em;
+    --p: calc(1em / 15); /* "one design pixel" at this button's own size */
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65em;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: var(--btn-h);
+    margin: 0;
+    padding: 0 var(--btn-px);
+    font: inherit;
+    font-size: var(--btn-fs);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--btn-fg);
+    background-color: var(--btn-bg);
+    border: 1px solid var(--btn-bd);
+    border-radius: var(--btn-r);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    transition:
+      transform 0.32s var(--btn-spring),
+      box-shadow 0.32s var(--btn-spring),
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--btn-ring, var(--btn-primary));
+    outline-offset: 0.45em;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  /* --------------------------------------------------------------- sizes */
+  .btn-sm {
+    --btn-fs: clamp(0.78rem, 0.74rem + 0.15vw, 0.875rem);
+    --btn-h: 2.9em;
+    --btn-px: 1.15em;
+    --btn-r: 0.55em;
+  }
+  .btn-lg {
+    --btn-fs: clamp(1rem, 0.9rem + 0.45vw, 1.2rem);
+    --btn-h: 3.5em;
+    --btn-px: 1.6em;
+    --btn-r: 0.65em;
+  }
+
+  /* --------------------------------------------------------------- tones */
+  .btn-primary,
+  .btn-ink {
+    --btn-bg: var(--btn-primary);
+    --btn-fg: var(--btn-paper);
+    --btn-fill: var(--btn-primary);
+    --btn-l1: var(--btn-secondary);
+    --btn-l2: var(--btn-quaternary);
+  }
+  .btn-secondary,
+  .btn-rose {
+    --btn-bg: var(--btn-secondary);
+    --btn-fg: var(--btn-primary);
+    --btn-fill: var(--btn-secondary);
+    --btn-l1: var(--btn-tertiary);
+    --btn-l2: var(--btn-quaternary);
+  }
+  .btn-tertiary,
+  .btn-peach {
+    --btn-bg: var(--btn-tertiary);
+    --btn-fg: var(--btn-primary);
+    --btn-fill: var(--btn-tertiary);
+    --btn-l1: var(--btn-secondary);
+    --btn-l2: var(--btn-quaternary);
+  }
+  .btn-quaternary,
+  .btn-mauve {
+    --btn-bg: var(--btn-quaternary);
+    --btn-fg: var(--btn-primary);
+    --btn-fill: var(--btn-quaternary);
+    --btn-l1: var(--btn-secondary);
+    --btn-l2: var(--btn-tertiary);
+  }
+  .btn-paper {
+    --btn-bg: var(--btn-paper);
+    --btn-fg: var(--btn-primary);
+    --btn-fill: var(--btn-paper);
+    --btn-l1: var(--btn-tertiary);
+    --btn-l2: var(--btn-secondary);
+  }
+  .btn-outline {
+    --btn-bg: transparent;
+    --btn-fg: var(--btn-primary);
+    --btn-fill: var(--btn-tertiary);
+    --btn-l1: var(--btn-tertiary);
+    --btn-l2: var(--btn-quaternary);
+  }
+  /* for dark sections */
+  .btn-on-dark {
+    --btn-bg: transparent;
+    --btn-fg: var(--btn-paper);
+    --btn-bd: var(--btn-paper);
+    --btn-ring: var(--btn-paper);
+    --btn-fg-on: var(--btn-primary);
+    --btn-fill: var(--btn-tertiary);
+  }
+  .btn-on-dark.btn-portfolio { --btn-bg: var(--btn-paper); --btn-fg: var(--btn-primary); }
+
+  /* -------------------------------------------------------------- layout */
+  .btn-block { display: flex; width: 100%; }
+  .btn-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem 1.25rem; }
+
+  .btn-arrow {
+    display: inline-block;
+    line-height: 1;
+    transition: transform 0.35s var(--btn-spring);
+  }
+  .btn:focus-visible .btn-arrow,
+  .btn[data-play] .btn-arrow { transform: translate(0.16em, -0.16em); }
+  @media (hover: hover) {
+    .btn:hover .btn-arrow { transform: translate(0.16em, -0.16em); }
+  }
+
+  /* ============================================================ btn-pixel
+     The arrow is built from six pixels that fly in and snap together. */
+  .btn-pixel {
+    padding-right: calc(var(--btn-px) + var(--p) * 30);
+    transition:
+      padding-right 0.38s var(--btn-spring),
+      transform 0.32s var(--btn-spring),
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .btn-pixel::after {
+    content: "";
+    position: absolute;
+    right: calc(var(--p) * 28);
+    top: calc(50% - var(--p) * 2.5);
+    width: calc(var(--p) * 6);
+    height: calc(var(--p) * 6);
+    pointer-events: none;
+    /* scattered */
+    background: #86605e;
+    background: color-mix(in srgb, currentColor 68%, transparent);
+    transform: translate(calc(var(--p) * 14), calc(var(--p) * -17)) scale(0.68);
+    box-shadow:
+      calc(var(--p) * 14.7) calc(var(--p) * 17.6) 0 0 #86605e,
+      calc(var(--p) * -7.4) calc(var(--p) * 50) 0 0 #86605e,
+      calc(var(--p) * 13.2) calc(var(--p) * 44.1) 0 0 #86605e,
+      calc(var(--p) * 10.3) calc(var(--p) * -11.8) 0 0 #86605e,
+      calc(var(--p) * 23.5) calc(var(--p) * 30.9) 0 0 #86605e;
+    transition:
+      transform 0.42s var(--btn-spring),
+      box-shadow 0.42s var(--btn-spring),
+      background-color 0.2s;
+  }
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .btn-pixel::after {
+      box-shadow:
+        calc(var(--p) * 14.7) calc(var(--p) * 17.6) 0 0 color-mix(in srgb, currentColor 68%, transparent),
+        calc(var(--p) * -7.4) calc(var(--p) * 50) 0 0 color-mix(in srgb, currentColor 68%, transparent),
+        calc(var(--p) * 13.2) calc(var(--p) * 44.1) 0 0 color-mix(in srgb, currentColor 68%, transparent),
+        calc(var(--p) * 10.3) calc(var(--p) * -11.8) 0 0 color-mix(in srgb, currentColor 68%, transparent),
+        calc(var(--p) * 23.5) calc(var(--p) * 30.9) 0 0 color-mix(in srgb, currentColor 68%, transparent);
+    }
+  }
+  .btn-pixel:focus-visible,
+  .btn-pixel[data-play] { padding-right: calc(var(--btn-px) + var(--p) * 43); }
+  .btn-pixel:focus-visible::after,
+  .btn-pixel[data-play]::after {
+    background: currentColor;
+    transform: none;
+    box-shadow:
+      calc(var(--p) * 6) 0 0 0 currentColor,
+      calc(var(--p) * 12) 0 0 0 currentColor,
+      calc(var(--p) * 12) calc(var(--p) * -6) 0 0 currentColor,
+      calc(var(--p) * 12) calc(var(--p) * 6) 0 0 currentColor,
+      calc(var(--p) * 18) 0 0 0 currentColor;
+  }
+  @media (hover: hover) {
+    .btn-pixel:hover { padding-right: calc(var(--btn-px) + var(--p) * 43); }
+    .btn-pixel:hover::after {
+      background: currentColor;
+      transform: none;
+      box-shadow:
+        calc(var(--p) * 6) 0 0 0 currentColor,
+        calc(var(--p) * 12) 0 0 0 currentColor,
+        calc(var(--p) * 12) calc(var(--p) * -6) 0 0 currentColor,
+        calc(var(--p) * 12) calc(var(--p) * 6) 0 0 currentColor,
+        calc(var(--p) * 18) 0 0 0 currentColor;
+    }
+  }
+
+  /* ========================================================== btn-layered
+     Two coloured layers sit under the face. On hover they spread apart, the face lifts
+     and tilts towards the pointer; on press it sinks into the stack. The layers are
+     box-shadows, so no extra markup is needed. */
+  .btn-layered {
+    --ly: 0; /* face lift */
+    --lm: 3; /* middle layer offset */
+    --ll: 7; /* lower layer offset */
+    --sm: 0; /* middle layer shrink */
+    --sl: 0; /* lower layer shrink */
+    --lsc: 1;
+    --lsh: transparent; /* soft shadow colour */
+    margin-bottom: calc(var(--p) * 16);
+    transform: perspective(calc(var(--p) * 380)) translateY(calc(var(--p) * var(--ly))) rotateX(var(--lrx, 0deg)) rotateY(var(--lry, 0deg)) scale(var(--lsc));
+    box-shadow:
+      0 calc(var(--p) * var(--lm)) 0 calc(var(--p) * var(--sm)) var(--btn-l1),
+      0 calc(var(--p) * var(--lm)) 0 calc(var(--p) * var(--sm) + 1px) var(--btn-bd),
+      0 calc(var(--p) * var(--ll)) 0 calc(var(--p) * var(--sl)) var(--btn-l2),
+      0 calc(var(--p) * var(--ll)) 0 calc(var(--p) * var(--sl) + 1px) var(--btn-bd),
+      0 calc(var(--p) * 6) calc(var(--p) * 14) 0 var(--lsh);
+  }
+  .btn-layered.btn-flush { margin-bottom: 0; }
+  .btn-layered:focus-visible,
+  .btn-layered[data-play] {
+    --ly: -8; --lm: 14; --ll: 23; --sm: -1; --sl: -2;
+    --lsh: rgba(81, 63, 58, 0.22);
+    --lrx: var(--rx, 7deg);
+    --lry: var(--ry, -7deg);
+  }
+  @media (hover: hover) {
+    .btn-layered:hover {
+      --ly: -8; --lm: 14; --ll: 23; --sm: -1; --sl: -2;
+      --lsh: rgba(81, 63, 58, 0.22);
+      --lrx: var(--rx, 7deg);
+      --lry: var(--ry, -7deg);
+    }
+  }
+  /* pressed: the face sinks into the stack (keep after the hover rules) */
+  .btn-layered:active,
+  .btn-layered[data-press] {
+    --ly: 7; --lm: 1; --ll: 1; --sm: -1; --sl: -1; --lsc: 0.98;
+    --lsh: transparent;
+    --lrx: 0deg;
+    --lry: 0deg;
+  }
+
+  /* ======================================================= btn-portfolio
+     Thumbnails fan out above the button. Use up to three <i class="btn-thumb">. */
+  :where(.btn-portfolio) {
+    --btn-bg: var(--btn-primary);
+    --btn-fg: var(--btn-paper);
+  }
+  .btn-portfolio:focus-visible,
+  .btn-portfolio[data-play] { z-index: 5; }
+  .btn-portfolio .btn-thumb {
+    --fan: translate(0, 0);
+    position: absolute;
+    left: calc(50% - var(--p) * 30);
+    bottom: calc(var(--p) * 7);
+    box-sizing: border-box;
+    width: calc(var(--p) * 60);
+    height: calc(var(--p) * 60);
+    border: 1px solid var(--btn-primary);
+    border-radius: calc(var(--p) * 7);
+    background: var(--img, none) center / cover no-repeat, var(--thumb-bg, var(--btn-tertiary));
+    box-shadow: 0 calc(var(--p) * 4) calc(var(--p) * 10) rgba(81, 63, 58, 0.2);
+    opacity: 0;
+    transform: scale(0.55);
+    pointer-events: none;
+    overflow: hidden;
+    transition: transform 0.42s var(--btn-spring), opacity 0.24s;
+  }
+  .btn-portfolio .btn-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* three thumbnails */
+  .btn-portfolio .btn-thumb:nth-of-type(1) { --thumb-bg: var(--btn-secondary); --fan: translate(calc(var(--p) * -47), calc(var(--p) * -49)) rotate(-19deg); }
+  .btn-portfolio .btn-thumb:nth-of-type(2) { --thumb-bg: var(--btn-tertiary); --fan: translate(0, calc(var(--p) * -63)) rotate(3deg); transition-delay: 35ms; }
+  .btn-portfolio .btn-thumb:nth-of-type(3) { --thumb-bg: var(--btn-quaternary); --fan: translate(calc(var(--p) * 47), calc(var(--p) * -47)) rotate(20deg); transition-delay: 70ms; }
+  /* two thumbnails */
+  .btn-portfolio .btn-thumb:first-of-type:nth-last-of-type(2) { --fan: translate(calc(var(--p) * -28), calc(var(--p) * -58)) rotate(-11deg); }
+  .btn-portfolio .btn-thumb:nth-of-type(2):last-of-type { --fan: translate(calc(var(--p) * 28), calc(var(--p) * -58)) rotate(11deg); }
+  /* one thumbnail */
+  .btn-portfolio .btn-thumb:only-of-type { --fan: translate(0, calc(var(--p) * -62)) rotate(2deg); }
+
+  .btn-portfolio:focus-visible .btn-thumb,
+  .btn-portfolio[data-play] .btn-thumb { transform: var(--fan); opacity: 1; }
+  @media (hover: hover) {
+    .btn-portfolio:hover { z-index: 5; }
+    .btn-portfolio:hover .btn-thumb { transform: var(--fan); opacity: 1; }
+  }
+
+  /* ======================================================= btn-blueprint
+     Dashed outline: the outline is traced, the face fills with the tone colour,
+     and corner marks snap on. */
+  :where(.btn-blueprint) { --btn-fill: var(--btn-tertiary); }
+  .btn-blueprint {
+    color: var(--btn-bd);
+    background: linear-gradient(var(--btn-fill), var(--btn-fill)) left center / 0% 100% no-repeat;
+    background-origin: padding-box;
+    background-clip: padding-box;
+    border-style: dashed;
+    transition:
+      background-size 0.3s ease,
+      color 0.2s,
+      transform 0.32s var(--btn-spring);
+  }
+  /* solid outline drawn round the button by a sweeping mask */
+  .btn-blueprint::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    box-sizing: border-box;
+    border: 1px solid var(--btn-bd);
+    border-radius: inherit;
+    pointer-events: none;
+    -webkit-mask: conic-gradient(from -90deg at 50% 50%, #000 var(--btn-trace), transparent 0);
+    mask: conic-gradient(from -90deg at 50% 50%, #000 var(--btn-trace), transparent 0);
+    transition: --btn-trace 0.5s ease;
+  }
+  /* corner marks: start tucked inside the edges, then spring outwards */
+  .btn-blueprint::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background-image:
+      linear-gradient(var(--btn-bd), var(--btn-bd)), linear-gradient(var(--btn-bd), var(--btn-bd)),
+      linear-gradient(var(--btn-bd), var(--btn-bd)), linear-gradient(var(--btn-bd), var(--btn-bd)),
+      linear-gradient(var(--btn-bd), var(--btn-bd)), linear-gradient(var(--btn-bd), var(--btn-bd)),
+      linear-gradient(var(--btn-bd), var(--btn-bd)), linear-gradient(var(--btn-bd), var(--btn-bd));
+    background-size:
+      calc(var(--p) * 12) 2px, 2px calc(var(--p) * 10),
+      calc(var(--p) * 12) 2px, 2px calc(var(--p) * 10),
+      calc(var(--p) * 12) 2px, 2px calc(var(--p) * 10),
+      calc(var(--p) * 12) 2px, 2px calc(var(--p) * 10);
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 0 100%, 0 100%;
+    background-repeat: no-repeat;
+    transition: inset 0.28s var(--btn-spring), opacity 0.2s;
+  }
+  .btn-blueprint:focus-visible,
+  .btn-blueprint[data-play] {
+    background-size: 100% 100%;
+    color: var(--btn-fg-on, var(--btn-fg));
+    transition-delay: 0.1s, 0s, 0s;
+  }
+  .btn-blueprint:focus-visible::after,
+  .btn-blueprint[data-play]::after { --btn-trace: 360deg; }
+  .btn-blueprint:focus-visible::before,
+  .btn-blueprint[data-play]::before { opacity: 1; inset: calc(var(--p) * -4); transition-delay: 0.16s; }
+  @media (hover: hover) {
+    .btn-blueprint:hover {
+      background-size: 100% 100%;
+      color: var(--btn-fg-on, var(--btn-fg));
+      transition-delay: 0.1s, 0s, 0s;
+    }
+    .btn-blueprint:hover::after { --btn-trace: 360deg; }
+    .btn-blueprint:hover::before { opacity: 1; inset: calc(var(--p) * -4); transition-delay: 0.16s; }
+  }
+
+  /* ------------------------------------------------------------ disabled */
+  .btn:disabled,
+  .btn[aria-disabled="true"],
+  .btn.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* ---------------------------------------------------------- responsive */
+  @media (max-width: 36rem) {
+    .btn-block-mobile { display: flex; width: 100%; }
+  }
+  @media (max-width: 22.5rem) {
+    /* very small phones: let long labels wrap instead of overflowing */
+    .btn { white-space: normal; padding-block: 0.7em; }
+  }
+  @media (pointer: coarse) {
+    /* comfortable touch targets */
+    .btn { min-height: max(var(--btn-h), 44px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn::before, .btn::after, .btn .btn-arrow, .btn .btn-thumb { transition: none !important; }
+  }
+}
