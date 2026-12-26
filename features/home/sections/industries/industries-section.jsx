@@ -9,47 +9,57 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- content: edit these ---------- */
-const LEAD = "Made for the moments that matter.";
-const ACCENT = "Built for staying locked in to your own thing.";
+const LEAD = "Made for brands of";
+const ACCENT = " every flavour.";
 const CAPTION =
-  "You don't plan your best moments. You show up, and we help you stay in them.";
+  "Different industries, one goal: get you seen, remembered and chosen";
 
 // Seven cards. Put your images in /public/cards (landscape on desktop, cropped to portrait on phones).
 const CARDS = [
   {
     src: "/Images/test-card-1.webp",
-    alt: "Gamer celebrating a win",
-    label: "Gamers",
+    alt: "Healthcare and pharmaceutical professionals",
+    label: "Healthcare & Pharma",
   },
   {
     src: "/Images/test-card-1.webp",
-    alt: "Friends on a road trip",
-    label: "Road trips",
+    alt: "Luxury hospitality and travel experience",
+    label: "Hospitality & Travel",
   },
   {
     src: "/Images/test-card-1.webp",
-    alt: "Skater mid-trick",
-    label: "Skaters",
+    alt: "Modern residential and commercial properties",
+    label: "Real Estate",
   },
   {
     src: "/Images/test-card-1.webp",
-    alt: "Student at a lecture",
-    label: "Students",
+    alt: "Advanced manufacturing and industrial production",
+    label: "Manufacturing",
   },
   {
     src: "/Images/test-card-1.webp",
-    alt: "Friends at a party",
-    label: "Nights out",
+    alt: "Finance and business professionals",
+    label: "Finance",
   },
   {
     src: "/Images/test-card-1.webp",
-    alt: "Creator at work",
-    label: "Creators",
+    alt: "Students learning in a modern classroom",
+    label: "Education",
   },
   {
     src: "/Images/test-card-1.webp",
-    alt: "Runner at sunrise",
-    label: "Athletes",
+    alt: "Government and public administration",
+    label: "Government",
+  },
+  {
+    src: "/Images/test-card-1.webp",
+    alt: "Retail shopping and lifestyle products",
+    label: "Retail & Lifestyle",
+  },
+  {
+    src: "/Images/test-card-1.webp",
+    alt: "Live events and entertainment experience",
+    label: "Events & Entertainment",
   },
 ];
 
@@ -68,7 +78,7 @@ const TURN = 24.1; // degrees each card turns per step away from the centre
 const TURN_MAX = 58;
 const PERSPECTIVE = 3.175; // per-card camera distance, in card widths (smaller = stronger 3D)
 
-export default function ServicesSection() {
+export default function IndustriesSection() {
   const root = useRef(null);
   const stage = useRef(null);
   const bar = useRef(null);
@@ -156,7 +166,7 @@ export default function ServicesSection() {
       <div ref={stage} className="relative z-10 w-full flex-1">
         {CARDS.map((card, i) => (
           <figure
-            key={card.src}
+            key={card.label}
             ref={(el) => (cardRefs.current[i] = el)}
             className="absolute inset-0 m-auto h-[calc(var(--card-w)*var(--ar))] w-[var(--card-w)] overflow-hidden rounded-[1.4rem] bg-tertiary-300 shadow-[0_30px_60px_-28px_rgba(81,63,58,.45)] will-change-transform [backface-visibility:hidden] md:rounded-[2rem]"
           >

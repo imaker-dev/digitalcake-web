@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Syne } from "next/font/google";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SITE_CONFIG } from "../../config/site";
-const syne = Syne({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
+import { Phone } from "lucide-react";
+import { Instagram, LinkedIn, WhatsApp } from "@/app/icons/social";
+import PageWrapper from "@/features/layout/page-wrapper";
 
 const focus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#513f3a]";
@@ -57,37 +58,27 @@ const Svg = ({ children, size = 20 }) => (
 const SOCIALS = [
   {
     label: "LinkedIn",
-    href: "https://linkedin.com/in/", // add your handle
-    icon: (
-      <>
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-        <rect width="4" height="12" x="2" y="9" />
-        <circle cx="4" cy="4" r="2" />
-      </>
-    ),
+    href: "https://linkedin.com/in/",
+    icon: LinkedIn,
+    size: 18,
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/", // add your handle
-    icon: (
-      <>
-        <rect width="20" height="20" x="2" y="2" rx="5" />
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-      </>
-    ),
+    href: "https://instagram.com/",
+    icon: Instagram,
+    size: 20,
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/910000000000", // add your number, no + or spaces
-    icon: <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />,
+    href: "https://wa.me/910000000000",
+    icon: WhatsApp,
+    size: 20,
   },
   {
     label: "Call",
-    href: "tel:+910000000000", // add your number
-    icon: (
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-    ),
+    href: "tel:+910000000000",
+    icon: Phone,
+    size: 18,
   },
 ];
 
@@ -133,12 +124,16 @@ export default function NavbarMenu() {
   });
 
   return (
-    <div className={syne.className}>
+    <>
       {/* top bar */}
-      <header
-        ref={bar}
-        className="pointer-events-none fixed inset-x-5 top-5 z-50 flex items-center justify-between text-[#513f3a] lg:inset-x-14 lg:top-8"
-      >
+      <PageWrapper
+  as="div"
+  paddingY="py-0"
+  className="pointer-events-none fixed inset-x-0 top-5 z-50 text-[#513f3a] lg:top-8"
+  containerClassName="flex w-full items-center justify-between"
+>
+  <header ref={bar} className="pointer-events-none flex w-full items-center justify-between">
+
         <Link
           href="/"
           aria-label="Digital Cake, home"
@@ -146,9 +141,9 @@ export default function NavbarMenu() {
         >
           <span className={`inline-flex items-center gap-2.5 `}>
             <img
-              src={SITE_CONFIG.logo.horizontal}
+              src={SITE_CONFIG.logo.mark}
               alt="Digital Cake"
-              className="w-36 lg:w-44"
+              className="w-16 lg:w-20"
             />
           </span>
         </Link>
@@ -175,26 +170,9 @@ export default function NavbarMenu() {
             />
           </span>
         </button>
-
-        {/* icon-only menu button */}
-        {/* <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="site-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className={`group pointer-events-auto grid size-12 place-items-center rounded-full border border-[#513f3a] bg-[#fcf5ef]/80 shadow-[0_4px_0_0_#d59999] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d59999] hover:shadow-[0_6px_0_0_#513f3a] active:translate-y-[3px] active:shadow-[0_1px_0_0_#513f3a] lg:size-14 ${focus}`}
-        >
-          <span aria-hidden="true" className="grid gap-[7px]">
-            <span
-              className={`h-[2px] w-6 rounded-full bg-[#513f3a] transition-transform duration-300 lg:w-7 ${open ? "translate-y-[4.5px] rotate-45" : ""}`}
-            />
-            <span
-              className={`h-[2px] w-6 rounded-full bg-[#513f3a] transition-transform duration-300 lg:w-7 ${open ? "-translate-y-[4.5px] -rotate-45" : ""}`}
-            />
-          </span>
-        </button> */}
       </header>
+
+      </PageWrapper>
 
       {/* fullscreen menu */}
       <div
@@ -289,21 +267,24 @@ export default function NavbarMenu() {
                   STAY SOCIAL
                 </p>
                 <ul className="mt-5 divide-y divide-[#513f3a]/15 border-y border-[#513f3a]/15">
-                  {SOCIALS.map(({ label, href, icon }) => (
+                  {SOCIALS.map(({ label, href, icon: Icon, size }) => (
                     <li key={label}>
                       <a
                         href={href}
                         {...ext(href)}
+                        aria-label={label}
                         className={`group flex items-center justify-between gap-4 py-3 sm:py-3.5 ${focus}`}
                       >
                         <span className="flex items-center gap-4">
-                          <span className="grid size-10 place-items-center rounded-full border border-[#513f3a]/25 bg-white/50 text-[#513f3a]/85 transition-all duration-300 group-hover:border-[#513f3a] group-hover:bg-[#d59999] group-hover:text-[#513f3a]">
-                            <Svg size={18}>{icon}</Svg>
+                          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#513f3a]/25 bg-white/50 text-[#513f3a]/85 transition-all duration-300 group-hover:border-[#513f3a] group-hover:bg-[#d59999] group-hover:text-[#513f3a]">
+                            <Icon size={size} className="shrink-0" />
                           </span>
+
                           <span className="text-lg text-[#513f3a]/90 transition-all duration-300 group-hover:translate-x-1 sm:text-xl">
                             {label}
                           </span>
                         </span>
+
                         <span className="text-[#513f3a]/30 transition-all duration-300 group-hover:rotate-45 group-hover:text-[#513f3a]">
                           <Svg size={18}>
                             <path d="M7 17 17 7" />
@@ -319,6 +300,6 @@ export default function NavbarMenu() {
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   name: "Digital Cake",
   tagline: "Design. Create. Innovate.",
+  baseUrl: "https://digitalcake.co",
 
   logo: {
     horizontal: "/Images/logo-horizontal.png",

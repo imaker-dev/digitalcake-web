@@ -1,6 +1,6 @@
+import { SITE_CONFIG } from "../site";
 
-import { BASE_URL } from "../../const";
-
+const BASE_URL = SITE_CONFIG.baseUrl;
 const SITE_NAME = "Digital Cake";
 const ORGANIZATION_NAME = "Digital Cake";
 

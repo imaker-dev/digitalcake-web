@@ -10,82 +10,63 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 /* ---------- data (single source of truth) ---------- */
 // slug = simple-icons slug, color = brand hex (no #).
 // Dark brands use a lighter hex so they stay visible on the black background.
-const L = (name, slug, color) => ({ name, slug, color });
+
+const L = (name, src) => ({ name, src });
 
 const ROWS = [
   {
-    dir: 1, // 1 = left → right
+    dir: 1,
     duration: 45,
     logos: [
-      L("Microsoft", "microsoft", "5E5E5E"),
-      L("Figma", "figma", "F24E1E"),
-      L("Nike", "nike", "FFFFFF"),
-      L("Airtable", "airtable", "18BFFF"),
-      L("PayPal", "paypal", "00457C"),
-      L("Snowflake", "snowflake", "29B5E8"),
-      L("Google", "google", "4285F4"),
-      L("Airbnb", "airbnb", "FF5A5F"),
-      L("Shopify", "shopify", "7AB55C"),
+      L("Adani", "/Images/Clients/adani.png"),
+      L("Zydus", "/Images/Clients/zydus.png"),
+      L("Havells", "/Images/Clients/havells.png"),
     ],
   },
   {
-    dir: -1, // right → left
+    dir: -1,
     duration: 55,
     logos: [
-      L("Anthropic", "anthropic", "D97757"),
-      L("GitHub", "github", "FFFFFF"),
-      L("McDonald’s", "mcdonalds", "FFC72C"),
-      L("Amazon", "amazon", "FF9900"),
-      L("HubSpot", "hubspot", "FF7A59"),
-      L("Notion", "notion", "FFFFFF"),
-      L("Dropbox", "dropbox", "0061FF"),
-      L("Accenture", "accenture", "A100FF"),
-      L("OpenAI", "openai", "10A37F"),
+      L("OPPO", "/Images/Clients/oppo.png"),
+      L("IDFC FIRST Bank", "/Images/Clients/idfc-first-bank.png"),
+      L("Cadila Pharmaceuticals", "/Images/Clients/cadila-pharmaceuticals.png"),
     ],
   },
   {
     dir: 1,
     duration: 50,
     logos: [
-      L("Meta", "meta", "0081FB"),
-      L("Apple", "apple", "FFFFFF"),
-      L("Canva", "canva", "00C4CC"),
-      L("Samsung", "samsung", "1428A0"),
-      L("Asana", "asana", "F06A6A"),
-      L("IBM", "ibm", "1F70C1"),
-      L("Zoom", "zoom", "0B5CFF"),
-      L("Spotify", "spotify", "1ED760"),
-      L("Stripe", "stripe", "635BFF"),
+      L("Gujarat Tourism", "/Images/Clients/gujarat-tourism.png"),
+      L("Shriram Finance", "/Images/Clients/shriram-finance.png"),
+      L("KEI Industries", "/Images/Clients/kei.png"),
     ],
   },
 ];
 
 /* ---------- single logo ---------- */
-function LogoItem({ name, slug, color, decorative }) {
+
+function LogoItem({ name, src, decorative }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    // wrapper receives the curve transform (translate / rotate / scale)
     <div
       data-item
       className="mx-4 flex h-16 w-28 shrink-0 items-center justify-center will-change-transform sm:mx-8 sm:w-40"
       aria-hidden={decorative || undefined}
     >
-      {/* inner "group" keeps hover color/scale separate from the curve */}
       <div className="group flex h-full w-full items-center justify-center">
         {failed ? (
-          <span className="text-sm font-semibold tracking-wide text-white/50 transition-colors duration-300 group-hover:text-white">
+          <span className="text-center text-sm font-semibold tracking-wide text-neutral-700">
             {name}
           </span>
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={`https://cdn.simpleicons.org/${slug}/${color}`}
+            src={src}
             alt={decorative ? "" : name}
             loading="lazy"
             draggable={false}
             onError={() => setFailed(true)}
-            className="max-h-6 w-auto max-w-full select-none object-contain opacity-50 brightness-0 invert transition-all duration-300 ease-out group-hover:scale-110 group-hover:opacity-100 group-hover:brightness-100 group-hover:invert-0 sm:max-h-8"
+            className="max-h-8 w-auto max-w-full select-none object-contain grayscale transition-all duration-300 ease-out group-hover:scale-110 group-hover:grayscale-0 sm:max-h-10"
           />
         )}
       </div>
@@ -159,7 +140,7 @@ export default function ClientLogos() {
         const counter = { v: 0 };
         countRef.current.textContent = "0+";
         gsap.to(counter, {
-          v: 5000,
+          v: 70,
           duration: 2.2,
           ease: "power2.out",
           scrollTrigger: {
@@ -264,15 +245,13 @@ export default function ClientLogos() {
           ref={countRef}
           className="text-6xl font-semibold tracking-tight sm:text-7xl lg:text-8xl"
         >
-          5,000+
+          70+
         </h2>
         <p
           data-reveal
           className="mt-4 text-2xl font-medium leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl"
         >
-          companies hiring
-          <br />
-          in our talent network.
+          brands have trusted <br /> us with a slice
         </p>
       </div>
 
