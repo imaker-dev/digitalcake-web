@@ -84,7 +84,7 @@ const MAUVE = "#a5766a";
 const MUTED = "#6d5652";
 
 /* ------------------------------------------------------------- motion tuning */
-const SCROLL_END = 0.88; // the turn completes here, then holds
+const SCROLL_END = 0.97; // the turn completes here, then holds
 const LEAD = 8;
 const LIFT = 10;
 const HOVER = 12;
@@ -434,7 +434,7 @@ export default function CakeWheelSection() {
         render();
         instant = false;
         const move = gsap.quickTo(s, "t", {
-          duration: 0.45,
+          duration: 0.6,
           ease: "power3.out",
           onUpdate: render,
         });
@@ -473,16 +473,16 @@ export default function CakeWheelSection() {
       className={`${body.className} group relative h-[420svh] motion-reduce:h-auto`}
       style={{ background: BG, color: DARK }}
     >
-      <div className="sticky top-0 flex h-svh min-h-[36rem] flex-col items-center overflow-hidden px-4 pt-20 md:pt-[4svh] motion-reduce:static motion-reduce:py-16">
+      <div className="sticky top-0 flex h-dvh flex-col items-center overflow-hidden px-4 pt-20 max-md:justify-between max-md:pb-4 md:h-svh md:min-h-[36rem] md:pt-[4svh] motion-reduce:static motion-reduce:py-16">
         <h2
           className={`${display.className} text-center uppercase leading-none tracking-tight text-[length:clamp(1.7rem,5.4vw,4.6rem)]`}
         >
           {TITLE[0]} <span style={{ color: MAUVE }}>{TITLE[1]}</span>
         </h2>
 
-        <div className="relative mt-3 aspect-[690/600] w-[min(100%,calc((100svh-22rem)*1.15))] shrink-0 md:mt-[2svh] md:aspect-[1240/620] md:w-[min(100%,calc((100svh-10rem)*2))]">
+        <div className="relative mt-3 aspect-[524/490] w-[min(calc(100%+1.5rem),calc((100svh-22.5rem)*1.07))] shrink-0 md:mt-[2svh] md:aspect-[1240/620] md:w-[min(100%,calc((100svh-10rem)*2))]">
           {/* one stage for every layer. On phones it is enlarged and shifted to crop the sides */}
-          <div className="absolute left-[-39.855%] top-0 h-[103.333%] w-[179.71%] md:left-0 md:h-full md:w-full">
+          <div className="absolute left-[-67.557%] top-[-8.163%] h-[126.53%] w-[236.64%] md:left-0 md:top-0 md:h-full md:w-full">
             {/* slices: plain images, so moving them never repaints the artwork */}
             {PAINT_ORDER.map((k) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -598,8 +598,12 @@ export default function CakeWheelSection() {
               ))}
             </svg>
 
-            {/* ring track: never changes */}
-            <svg viewBox={FULL_VB} aria-hidden="true" className={LAYER}>
+            {/* ring track: never changes, hidden on phones */}
+            <svg
+              viewBox={FULL_VB}
+              aria-hidden="true"
+              className={`${LAYER} hidden md:block`}
+            >
               <path
                 d={RING_PATH}
                 fill="none"
@@ -610,11 +614,11 @@ export default function CakeWheelSection() {
               />
             </svg>
 
-            {/* ring progress and pointer: the only layer redrawn on every frame */}
+            {/* ring progress and pointer: the only layer redrawn on every frame, hidden on phones */}
             <svg
               viewBox={FULL_VB}
               aria-hidden="true"
-              className={`${LAYER} will-change-transform`}
+              className={`${LAYER} hidden will-change-transform md:block`}
             >
               <defs>
                 <linearGradient
@@ -724,8 +728,8 @@ export default function CakeWheelSection() {
         </div>
 
         {/* phones: one card for the current step */}
-        <div className="relative mt-3 h-44 w-full max-w-sm shrink-0 rounded-3xl border border-white/80 bg-white/60 text-center shadow-[0_14px_34px_-18px_rgba(74,56,53,.45)] md:hidden">
-          <div ref={introEl} className="absolute inset-x-6 top-10">
+        <div className="relative mt-2 h-40 w-full max-w-sm shrink-0 rounded-3xl border border-white/80 bg-white/60 text-center shadow-[0_14px_34px_-18px_rgba(74,56,53,.45)] md:hidden">
+          <div ref={introEl} className="absolute inset-x-6 top-8">
             <p
               className={`${display.className} text-xl uppercase leading-tight`}
             >

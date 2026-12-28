@@ -142,9 +142,9 @@ export default function IndustriesSection() {
         redraw();
         ScrollTrigger.addEventListener("refresh", redraw);
 
-        // 1. hold the hero still while this section slides over it
+        // 1. desktop only: hold the hero still while this section slides over it
         const hero = wrap.current.previousElementSibling;
-        if (hero) {
+        if (hero && window.matchMedia("(min-width: 768px)").matches) {
           ScrollTrigger.create({
             trigger: hero,
             start: "bottom bottom",
@@ -208,16 +208,16 @@ export default function IndustriesSection() {
     <div ref={wrap} className="relative z-30">
       <section
         ref={section}
-        className="relative flex h-svh min-h-[34rem] flex-col items-center justify-between overflow-hidden bg-paper text-primary-500 [--ar:calc(2/3)] [--card-w:clamp(14rem,70vw,22rem)] md:[--card-w:clamp(15rem,21vw,27rem)]"
+        className="relative flex h-lvh min-h-[34rem] flex-col items-center justify-between overflow-hidden bg-white text-primary-500 [--ar:calc(2/3)] [--card-w:min(80vw,26rem)] max-md:justify-center max-md:gap-6 max-md:pt-16 max-md:pb-[calc(100lvh-100svh)] md:h-svh md:[--card-w:clamp(15rem,21vw,27rem)]"
       >
         <h2
           ref={heading}
-          className="relative z-20 mx-auto mt-[9svh] max-w-[min(85vw,60rem)] px-4 text-center text-[length:clamp(1.8rem,4.2vw,4.5rem)] font-bold uppercase leading-[1.02] tracking-tight"
+          className="relative z-20 mx-auto mt-[9svh] max-w-[min(85vw,60rem)] px-4 text-center text-[length:clamp(1.8rem,4.2vw,4.5rem)] font-bold uppercase leading-[1.02] tracking-tight max-md:mt-0 max-md:text-[length:2.25rem]"
         >
           {LEAD} <span className="text-secondary-500">{ACCENT}</span>
         </h2>
 
-        <div className="relative z-10 w-full flex-1">
+        <div className="relative z-10 w-full flex-1 max-md:h-[calc(var(--card-w)*var(--ar)+3rem)] max-md:flex-none">
           {CARDS.map((card, i) => (
             <figure
               key={card.label}
@@ -239,7 +239,7 @@ export default function IndustriesSection() {
           ))}
         </div>
 
-        <div className="relative z-20 mb-[6svh] flex flex-col items-center gap-4 px-6">
+        <div className="relative z-20 mb-[6svh] flex flex-col items-center gap-4 px-6 max-md:mb-0">
           <p className="max-w-[26rem] text-center text-[0.85rem] font-bold leading-snug sm:text-base">
             {CAPTION}
           </p>

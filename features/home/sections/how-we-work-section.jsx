@@ -9,11 +9,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- content: edit these ---------- */
 const STEPS = [
-  ["Discover", "We learn your brand, audience and goals.", "text-secondary-700"],
-  ["Strategize", "We plan content, campaigns and a growth roadmap.", "text-quaternary-800"],
-  ["Design", "We shape identity, graphics, UI and creatives.", "text-tertiary-800"],
+  [
+    "Discover",
+    "We learn your brand, audience and goals.",
+    "text-secondary-700",
+  ],
+  [
+    "Strategize",
+    "We plan content, campaigns and a growth roadmap.",
+    "text-quaternary-800",
+  ],
+  [
+    "Design",
+    "We shape identity, graphics, UI and creatives.",
+    "text-tertiary-800",
+  ],
   ["Create", "We shoot, write and produce.", "text-secondary-600"],
-  ["Promote", "We run Meta Ads, Google Ads, SEO and performance campaigns.", "text-primary-500"],
+  [
+    "Promote",
+    "We run Meta Ads, Google Ads, SEO and performance campaigns.",
+    "text-primary-500",
+  ],
   ["Grow", "We track, optimize and scale.", "text-quaternary-950"],
 ];
 
@@ -33,7 +49,10 @@ export default function HowWeWorkSection() {
       const mm = gsap.matchMedia();
 
       mm.add(
-        { motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 768px)" },
+        {
+          motion: "(prefers-reduced-motion: no-preference)",
+          wide: "(min-width: 768px)",
+        },
         ({ conditions: { motion, wide } }) => {
           if (!motion) return;
 
@@ -48,7 +67,10 @@ export default function HowWeWorkSection() {
               const t = gsap.utils.clamp(0, 1, (ao - 0.15) / 0.85);
               let alpha = 1 - t * (1 - SIDE_OPACITY);
               // passed cards fade out sooner than upcoming ones arrive
-              if (ao > 1) alpha = SIDE_OPACITY * gsap.utils.clamp(0, 1, 1 - (ao - 1) / (o < 0 ? 0.35 : 0.45));
+              if (ao > 1)
+                alpha =
+                  SIDE_OPACITY *
+                  gsap.utils.clamp(0, 1, 1 - (ao - 1) / (o < 0 ? 0.35 : 0.45));
 
               el.style.transform = `translate3d(${o * w * 1.1}px,${Math.min(o * o, 4) * w * 0.07}px,0) rotate(${o * 8}deg) scale(${1 - Math.min(ao, 1) * 0.04})`;
               el.style.opacity = String(alpha);
@@ -68,9 +90,18 @@ export default function HowWeWorkSection() {
           // the section is held by CSS sticky; GSAP only reads the scroll position
           gsap
             .timeline({
-              scrollTrigger: { trigger: wrap.current, start: "top top", end: "bottom bottom", scrub: 0.3 },
+              scrollTrigger: {
+                trigger: wrap.current,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.3,
+              },
             })
-            .to(s, { p: last, duration: 1, ease: "none", onUpdate: render }, 0.04)
+            .to(
+              s,
+              { p: last, duration: 1, ease: "none", onUpdate: render },
+              0.04,
+            )
             .to({}, { duration: 0.04 });
 
           if (wide) {
@@ -124,7 +155,10 @@ export default function HowWeWorkSection() {
         className="flex flex-col items-center isolate overflow-hidden bg-secondary-600 text-tertiary-50 motion-safe:sticky motion-safe:top-0 motion-safe:h-dvh motion-reduce:py-16"
       >
         {/* colour mesh: deeper behind the title, warm and light below */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
           <div className="absolute -left-[25vmax] -top-[30vmax] size-[75vmax] bg-radial from-quaternary-700 to-transparent to-70%" />
           <div className="absolute -top-[40vmax] left-[25%] size-[75vmax] bg-radial from-secondary-800 to-transparent to-70%" />
           <div className="absolute -right-[25vmax] -top-[20vmax] size-[70vmax] bg-radial from-secondary-700 to-transparent to-70%" />
@@ -152,19 +186,34 @@ export default function HowWeWorkSection() {
               ref={(el) => {
                 cards.current[i] = el;
               }}
-              className="absolute inset-0 m-auto flex h-[min(94%,36rem)] w-[min(76vw,max(20rem,30vw))] flex-col rounded-3xl bg-tertiary-50 p-7 shadow-2xl shadow-primary-900/30 will-change-[transform,opacity] motion-reduce:relative motion-reduce:inset-auto motion-reduce:h-72 motion-reduce:w-full md:p-9"
+              className="absolute inset-0 m-auto flex h-[min(94%,36rem)] w-[min(76vw,max(20rem,30vw))] flex-col rounded-3xl bg-tertiary-50 p-7 shadow-2xl shadow-primary-900/30 will-change-[transform,opacity] max-md:h-[min(52svh,30rem)] motion-reduce:relative motion-reduce:inset-auto motion-reduce:h-72 motion-reduce:w-full md:p-9"
             >
-              <span className={`text-[length:clamp(3.5rem,min(8vw,13svh),7.5rem)] font-bold leading-none tracking-tight ${ink}`}>
+              <span
+                className={`text-[length:clamp(3.5rem,min(8vw,13svh),7.5rem)] font-bold leading-none tracking-tight ${ink}`}
+              >
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className={`mt-3 text-2xl font-bold uppercase leading-tight md:text-4xl ${ink}`}>{title}</h3>
-              <p className="mt-auto text-base font-medium leading-snug text-primary-800 md:text-lg">{text}</p>
+              <h3
+                className={`mt-3 text-2xl font-bold uppercase leading-tight md:text-4xl ${ink}`}
+              >
+                {title}
+              </h3>
+              <p className="mt-auto text-base font-medium leading-snug text-primary-800 md:text-lg">
+                {text}
+              </p>
             </li>
           ))}
         </ol>
 
-        <div aria-hidden="true" className="relative mb-[4svh] h-[3px] w-32 shrink-0 overflow-hidden rounded-full bg-tertiary-50/30 motion-reduce:hidden">
-          <div ref={bar} className="h-full origin-left rounded-full bg-tertiary-50" style={{ transform: "scaleX(0)" }} />
+        <div
+          aria-hidden="true"
+          className="relative mb-[4svh] h-[3px] w-32 shrink-0 overflow-hidden rounded-full bg-tertiary-50/30 motion-reduce:hidden"
+        >
+          <div
+            ref={bar}
+            className="h-full origin-left rounded-full bg-tertiary-50"
+            style={{ transform: "scaleX(0)" }}
+          />
         </div>
       </section>
     </div>
