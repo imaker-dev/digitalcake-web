@@ -26,36 +26,19 @@ const CARDS = [
     file: "healthcare",
     alt: "Healthcare and pharmaceutical professionals",
   },
-  {
-    label: "Hospitality & Travel",
-    file: "hospitality",
-    alt: "Luxury hospitality and travel experience",
-  },
+
   {
     label: "Real Estate",
     file: "real-estate",
     alt: "Modern residential and commercial properties",
   },
-  {
-    label: "Manufacturing",
-    file: "manufacturing",
-    alt: "Advanced manufacturing and industrial production",
-  },
-  {
-    label: "Finance",
-    file: "finance",
-    alt: "Finance and business professionals",
-  },
+
   {
     label: "Education",
     file: "education",
     alt: "Students learning in a modern classroom",
   },
-  {
-    label: "Government",
-    file: "government",
-    alt: "Government and public administration",
-  },
+
   {
     label: "Retail & Lifestyle",
     file: "retail",
