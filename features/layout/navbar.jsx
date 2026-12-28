@@ -26,12 +26,12 @@ const spot = (e) => {
  */
 
 const MENU = [
-  ["Projects", "#work", "Selected work and case studies"],
-  ["Services", "#services", "Design, build and launch"],
-  ["Threads", "#threads", "Notes, ideas and experiments"],
-  ["Say Hello", "#contact", "Start a project with us"],
-  ["About", "#about", "The people behind the pixels"],
-  ["Career", "#career", "Experience and resume"],
+  ["Projects", "/projects", "Selected work and case studies"],
+  ["Services", "/services", "Design, build and launch"],
+  ["Threads", "/threads", "Notes, ideas and experiments"],
+  ["Say Hello", "/contact", "Start a project with us"],
+  ["About", "/about", "The people behind the pixels"],
+  ["Career", "/career", "Experience and resume"],
 ];
 
 const ext = (href) =>
@@ -56,9 +56,24 @@ const Svg = ({ children, size = 20 }) => (
 );
 
 const SOCIALS = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/", icon: LinkedIn, size: 18 },
-  { label: "Instagram", href: "https://instagram.com/", icon: Instagram, size: 20 },
-  { label: "WhatsApp", href: "https://wa.me/910000000000", icon: WhatsApp, size: 20 },
+  {
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/",
+    icon: LinkedIn,
+    size: 18,
+  },
+  {
+    label: "Instagram",
+    href: "https://instagram.com/",
+    icon: Instagram,
+    size: 20,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/910000000000",
+    icon: WhatsApp,
+    size: 20,
+  },
   { label: "Call", href: "tel:+910000000000", icon: Phone, size: 18 },
 ];
 
@@ -202,7 +217,7 @@ export default function Navbar() {
                           : "translate-y-6 opacity-0 blur-[6px]"
                       }`}
                     >
-                      <a
+                      <Link
                         href={href}
                         onClick={() => setOpen(false)}
                         onMouseMove={spot}
@@ -235,7 +250,7 @@ export default function Navbar() {
                           aria-hidden="true"
                           className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-secondary-500 to-quaternary-500 transition-[width] duration-500 ease-out group-hover:w-full"
                         />
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

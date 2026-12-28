@@ -66,7 +66,7 @@ const CARDS = [
     file: "events",
     alt: "Live events and entertainment experience",
   },
-].map((card) => ({ ...card, src: `/Images/industries/${card.file}.gif` }));
+].map((card) => ({ ...card, src: `/Images/Industries/${card.file}.gif` }));
 
 /* ---------- motion tuning ---------- */
 const START = 0; // first card is centred when scrolling starts
