@@ -17,6 +17,11 @@ const CAPTION =
 // files go in public/Images/industries/
 const CARDS = [
   {
+    label: "Artists & Creatives",
+    file: "artists",
+    alt: "Artists, designers and creative professionals",
+  },
+  {
     label: "Healthcare & Pharma",
     file: "healthcare",
     alt: "Healthcare and pharmaceutical professionals",
@@ -61,13 +66,12 @@ const CARDS = [
     file: "events",
     alt: "Live events and entertainment experience",
   },
-  // ].map((card) => ({ ...card, src: `/Images/industries/${card.file}.webp` }));
-].map((card) => ({ ...card, src: `/Images/test-card-1.webp` }));
+].map((card) => ({ ...card, src: `/Images/industries/${card.file}.gif` }));
 
 /* ---------- motion tuning ---------- */
-const START = 1; // centred card when scrolling starts
-const END = CARDS.length - 2; // ...and when it ends
-const SCROLL_LENGTH = 3; // screen-heights the cards stay pinned (higher = slower)
+const START = 0; // first card is centred when scrolling starts
+const END = CARDS.length - 1; // last card is centred when it ends
+const SCROLL_LENGTH = 3.5; // screen-heights the cards stay pinned (higher = slower)
 const C1 = 1.0465; // spacing between cards
 const C2 = 0.0416;
 const G1 = 0.0486; // outer cards get bigger
@@ -82,7 +86,6 @@ export default function IndustriesSection() {
   const heading = useRef(null);
   const bar = useRef(null);
   const cardRefs = useRef([]);
-  const labelRefs = useRef([]);
 
   useGSAP(
     () => {
@@ -121,9 +124,6 @@ export default function IndustriesSection() {
           const rot = -dir * Math.min(ao * TURN, TURN_MAX);
           el.style.transform = `translate3d(${x}px,${y}px,0) perspective(${PERSPECTIVE * s.w}px) rotateY(${rot}deg) scale(${scale})`;
           el.style.zIndex = String(Math.round(ao * 10));
-          labelRefs.current[i].style.opacity = String(
-            Math.max(0, 1 - ao * 1.8),
-          );
         });
 
         bar.current.style.transform = `scaleX(${gsap.utils.clamp(0, 1, (s.c - START) / (END - START))})`;
@@ -193,7 +193,7 @@ export default function IndustriesSection() {
       });
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        s.c = (START + END) / 2;
+        s.c = START;
         s.e = 1;
         redraw();
         window.addEventListener("resize", redraw);
@@ -208,7 +208,7 @@ export default function IndustriesSection() {
     <div ref={wrap} className="relative z-30">
       <section
         ref={section}
-        className="relative flex h-svh min-h-[34rem] flex-col items-center justify-between overflow-hidden bg-paper text-primary-500 [--ar:1.25] [--card-w:clamp(10rem,56vw,17rem)] md:[--ar:0.72] md:[--card-w:clamp(15rem,21vw,27rem)]"
+        className="relative flex h-svh min-h-[34rem] flex-col items-center justify-between overflow-hidden bg-paper text-primary-500 [--ar:calc(2/3)] [--card-w:clamp(14rem,70vw,22rem)] md:[--card-w:clamp(15rem,21vw,27rem)]"
       >
         <h2
           ref={heading}
@@ -224,25 +224,17 @@ export default function IndustriesSection() {
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="absolute inset-0 m-auto h-[calc(var(--card-w)*var(--ar))] w-[var(--card-w)] overflow-hidden rounded-[1.4rem] bg-tertiary-300 shadow-[0_30px_60px_-28px_rgba(81,63,58,.45)] will-change-transform [backface-visibility:hidden] md:rounded-[2rem]"
+              className="absolute inset-0 m-auto h-[calc(var(--card-w)*var(--ar))] w-[var(--card-w)] overflow-hidden rounded-2xl bg-tertiary-300 shadow-[0_30px_60px_-28px_rgba(81,63,58,.45)] will-change-transform [backface-visibility:hidden] md:rounded-3xl"
             >
               <Image
                 src={card.src}
                 alt={card.alt}
                 fill
-                sizes="(min-width: 768px) 40vw, 90vw"
+                unoptimized
                 loading="eager"
                 draggable={false}
                 className="select-none object-cover"
               />
-              <figcaption
-                ref={(el) => {
-                  labelRefs.current[i] = el;
-                }}
-                className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-900/60 to-transparent p-4 pt-10 text-sm font-bold tracking-wide text-paper md:p-5"
-              >
-                {card.label}
-              </figcaption>
             </figure>
           ))}
         </div>

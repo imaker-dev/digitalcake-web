@@ -2,8 +2,7 @@
 @import '../styles/additonal-styles/buttons.css';
 
 
-@theme {
-
+@theme static {
     --font-heading: var(--font-inter);
     --font-sans: var(--font-montserrat);
 
