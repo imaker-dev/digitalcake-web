@@ -6,6 +6,7 @@ import AboutReveal from './sections/about/about-reveal'
 import ClientLogos from './sections/client/client-logos'
 import CaseStudy from './sections/client/case-study'
 import ContactExpand from './sections/contact/contact-expand'
+import HowWeWorkSection from './sections/how-we-work-section'
 
 const HomePage = () => {
   return (
@@ -15,6 +16,7 @@ const HomePage = () => {
       <CakeWheelSection />
       <ClientLogos />
       <AboutReveal />
+      <HowWeWorkSection />
       <CaseStudy />
       <ContactExpand />
     </>

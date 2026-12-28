@@ -102,10 +102,6 @@
     --color-info-700: #4E667D;
     --color-info: #7A9AB8;
 
-    /* TYPOGRAPHY */
-    --font-sans: "Inter", sans-serif;
-    --font-display: "Poppins", sans-serif;
-
     /* BRAND RADIUS */
     --radius-brand: 20px;
 }
