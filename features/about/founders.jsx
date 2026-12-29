@@ -5,6 +5,8 @@ import { ArrowUpRight, X } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SectionHeader from "../layout/section-header";
+import PageWrapper from "../layout/page-wrapper";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -186,18 +188,14 @@ export default function Founders() {
     });
 
   return (
-    <section
+    <div
       ref={root}
-      className="overflow-hidden bg-tertiary-50 px-4 py-16 text-primary-500 md:px-8 md:py-20"
     >
-      <h2
-        data-head
-        className="text-center text-5xl font-black leading-none tracking-tighter text-primary-900 sm:text-6xl lg:text-8xl"
-      >
-        Meet the <span className="italic text-secondary-600">founders</span>
-      </h2>
+<PageWrapper className="bg-tertiary-50 text-primary-500">
 
-      <div className="mx-auto mt-8 grid max-w-7xl gap-6 sm:grid-cols-2 md:mt-12 md:gap-8">
+      <SectionHeader title={'Meet the founders'} highlight={'founders'} align="center"/>
+
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 md:gap-8">
         {FOUNDERS.map((f) => (
           <button
             key={f.name}
@@ -238,6 +236,7 @@ export default function Founders() {
           </button>
         ))}
       </div>
+      </PageWrapper>
 
       <dialog
         ref={dialog}
@@ -339,6 +338,6 @@ export default function Founders() {
           </div>
         )}
       </dialog>
-    </section>
+    </div>
   );
 }

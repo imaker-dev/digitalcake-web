@@ -5,6 +5,7 @@ import { ArrowRight, Bot, Clapperboard, Megaphone, Palette, PenLine, Share2 } fr
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SectionHeader from "@/features/layout/section-header";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -70,7 +71,7 @@ export default function AllInOne() {
   return (
     <section
       ref={root}
-      className="relative isolate flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden bg-primary-900 px-4 pb-8 pt-24 text-center text-tertiary-50 md:gap-12 md:py-20"
+      className="relative isolate flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden bg-primary-900 px-4 pb-8 text-center text-tertiary-50 md:gap-12 md:py-20"
     >
       {/* soft ambient light */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -78,14 +79,16 @@ export default function AllInOne() {
         <div className="absolute -bottom-[40vmax] -right-[15vmax] size-[75vmax] bg-radial from-secondary-800/60 to-transparent to-70%" />
       </div>
 
+
       <div data-top className="flex w-full flex-col items-center gap-5 md:gap-9">
-        <h2 className="text-4xl font-black tracking-tighter sm:text-6xl lg:text-7xl">
+<SectionHeader title={`Why all-in-one`} highlight={'all-in-one'} description={'Branding, content, social media, advertising, AI solutions and media production work best when they are planned together. Here they are.'} align="center" theme="dark"/>
+        {/* <h2 className="text-4xl font-black tracking-tighter sm:text-6xl lg:text-7xl">
           Why <span className="italic text-secondary-400">&ldquo;all-in-one&rdquo;?</span>
         </h2>
 
         <p data-copy className="max-w-2xl text-balance text-sm leading-relaxed text-primary-200 md:text-xl">
           Branding, content, social media, advertising, AI solutions and media production work best when they are planned together. Here they are.
-        </p>
+        </p> */}
 
         <ul className="flex max-w-3xl flex-wrap justify-center gap-2 md:gap-3">
           {SERVICES.map(({ label, Icon, tone }) => (

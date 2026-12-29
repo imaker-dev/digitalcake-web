@@ -5,12 +5,13 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import SectionHeader from "@/features/layout/section-header";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- content: edit these ---------- */
-const LEAD = "Made for brands of";
-const ACCENT = "every flavour.";
+const TITLE = "Made for brands of every flavour.";
+const HIGHLIGHT = "every flavour.";
 const CAPTION =
   "Different industries, one goal: get you seen, remembered and chosen";
 
@@ -193,12 +194,12 @@ export default function IndustriesSection() {
         ref={section}
         className="relative flex h-lvh min-h-[34rem] flex-col items-center justify-between overflow-hidden bg-white text-primary-500 [--ar:calc(2/3)] [--card-w:min(80vw,26rem)] max-md:justify-center max-md:gap-6 max-md:pt-16 max-md:pb-[calc(100lvh-100svh)] md:h-svh md:[--card-w:clamp(15rem,21vw,27rem)]"
       >
-        <h2
+        <div
           ref={heading}
-          className="relative z-20 mx-auto mt-[9svh] max-w-[min(85vw,60rem)] px-4 text-center text-[length:clamp(1.8rem,4.2vw,4.5rem)] font-bold uppercase leading-[1.02] tracking-tight max-md:mt-0 max-md:text-[length:2.25rem]"
+          className="relative z-20 mt-[9svh] w-full px-4 max-md:mt-0"
         >
-          {LEAD} <span className="text-secondary-500">{ACCENT}</span>
-        </h2>
+          <SectionHeader align="center" title={TITLE} highlight={HIGHLIGHT} />
+        </div>
 
         <div className="relative z-10 w-full flex-1 max-md:h-[calc(var(--card-w)*var(--ar)+3rem)] max-md:flex-none">
           {CARDS.map((card, i) => (

@@ -7,6 +7,7 @@ import { Archivo_Black, Outfit } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import SectionHeader from "@/features/layout/section-header";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -474,11 +475,12 @@ export default function CakeWheelSection() {
       style={{ background: BG, color: DARK }}
     >
       <div className="sticky top-0 flex h-dvh flex-col items-center overflow-hidden px-4 pt-20 max-md:justify-between max-md:pb-4 md:h-svh md:min-h-[36rem] md:pt-[4svh] motion-reduce:static motion-reduce:py-16">
-        <h2
-          className={`${display.className} text-center uppercase leading-none tracking-tight text-[length:clamp(1.7rem,5.4vw,4.6rem)]`}
-        >
-          {TITLE[0]} <span style={{ color: MAUVE }}>{TITLE[1]}</span>
-        </h2>
+        <SectionHeader
+          align="center"
+          title="Digital Cake Framework"
+          highlight="Framework"
+         
+        />
 
         <div className="relative mt-3 aspect-[524/490] w-[min(calc(100%+1.5rem),calc((100svh-22.5rem)*1.07))] shrink-0 md:mt-[2svh] md:aspect-[1240/620] md:w-[min(100%,calc((100svh-10rem)*2))]">
           {/* one stage for every layer. On phones it is enlarged and shifted to crop the sides */}

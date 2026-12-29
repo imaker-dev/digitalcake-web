@@ -1,4 +1,3 @@
-
 "use client";
 
 import PageWrapper from "@/features/layout/page-wrapper";
@@ -12,8 +11,17 @@ const PALETTES = [
 ];
 
 const SHADES = [
-  "50", "100", "200", "300", "400", "500",
-  "600", "700", "800", "900", "950",
+  "50",
+  "100",
+  "200",
+  "300",
+  "400",
+  "500",
+  "600",
+  "700",
+  "800",
+  "900",
+  "950",
 ];
 
 export default function Page() {
@@ -39,7 +47,6 @@ export default function Page() {
   return (
     <PageWrapper className="min-h-screen bg-paper px-5 py-3 flex flex-col justify-center">
       <div className="mx-auto w-full max-w-6xl space-y-4">
-
         {/* HEADER */}
         <header className="flex items-end justify-between border-b border-primary-200 pb-3">
           <div>
@@ -61,7 +68,6 @@ export default function Page() {
         <div className="space-y-3">
           {PALETTES.map((palette) => (
             <section key={palette.key} className="space-y-1.5">
-
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <h2 className="text-[11px] font-bold tracking-wider text-primary-700">
@@ -74,47 +80,41 @@ export default function Page() {
                 </div>
               </div>
 
-<div className="flex h-12 overflow-hidden rounded-md">
-  {SHADES.map((shade) => (
-    <div
-      key={shade}
-      className="flex min-w-0 flex-1 items-end justify-center pb-1.5"
-      style={{
-        backgroundColor: `var(--color-${palette.key}-${shade})`,
-      }}
-    >
-      <span
-        className={`text-[9px] font-semibold ${
-          Number(shade) >= 500
-            ? "text-white"
-            : "text-primary-700"
-        }`}
-      >
-        {shade}
-      </span>
-    </div>
-  ))}
-</div>
+              <div className="flex h-12 overflow-hidden rounded-md">
+                {SHADES.map((shade) => (
+                  <div
+                    key={shade}
+                    className="flex min-w-0 flex-1 items-end justify-center pb-1.5"
+                    style={{
+                      backgroundColor: `var(--color-${palette.key}-${shade})`,
+                    }}
+                  >
+                    <span
+                      className={`text-[9px] font-semibold ${
+                        Number(shade) >= 500 ? "text-white" : "text-primary-700"
+                      }`}
+                    >
+                      {shade}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </section>
           ))}
         </div>
 
         {/* SHADE REFERENCE */}
         <section className="grid grid-cols-5 gap-3 border-y border-primary-200 py-3">
-          {[
-            "50–200",
-            "300–400",
-            "500–600",
-            "700–800",
-            "900–950",
-          ].map((range) => (
-            <div
-              key={range}
-              className="text-center text-[10px] font-semibold text-primary-500"
-            >
-              {range}
-            </div>
-          ))}
+          {["50–200", "300–400", "500–600", "700–800", "900–950"].map(
+            (range) => (
+              <div
+                key={range}
+                className="text-center text-[10px] font-semibold text-primary-500"
+              >
+                {range}
+              </div>
+            ),
+          )}
         </section>
 
         {/* AI INSTRUCTION */}
@@ -124,16 +124,16 @@ export default function Page() {
           </p>
 
           <p className="mt-2 text-sm leading-relaxed">
-            These are the official colors and shades for this project.
-            Use the existing Tailwind CSS theme tokens and utility classes
-            throughout the application. All colors are already configured
-            in the project's global CSS using Tailwind CSS v4 @theme.
+            These are the official colors and shades for this project. Use the
+            existing Tailwind CSS theme tokens and utility classes throughout
+            the application. All colors are already configured in the project's
+            global CSS using Tailwind CSS v4 @theme.
           </p>
 
           <p className="mt-2 text-sm font-semibold leading-relaxed">
-            Do not hardcode HEX, RGB, HSL or arbitrary color values.
-            Do not introduce new colors or redefine the existing palette.
-            Use the existing theme directly.
+            Do not hardcode HEX, RGB, HSL or arbitrary color values. Do not
+            introduce new colors or redefine the existing palette. Use the
+            existing theme directly.
           </p>
         </section>
 
@@ -141,7 +141,6 @@ export default function Page() {
         <footer className="text-center text-[9px] tracking-wide text-primary-400">
           OFFICIAL BRAND REFERENCE · USE EXISTING PROJECT THEME
         </footer>
-
       </div>
     </PageWrapper>
   );

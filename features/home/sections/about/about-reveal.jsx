@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import PageWrapper from "@/features/layout/page-wrapper";
+import { Eyebrow } from "@/features/layout/section-header";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -414,14 +415,14 @@ export default function AboutReveal() {
           className="sticky top-0 flex h-svh items-center justify-center pb-2 pt-22 motion-reduce:static md:pb-0 md:pt-0"
         >
           <div className="flex w-full min-w-0 flex-col items-center">
-            <p
-              ref={eyebrow}
-              className="text-center text-[0.75rem] font-semibold uppercase tracking-wide text-primary-500 md:text-base"
-            >
-              {EYEBROW}
-            </p>
+            <div ref={eyebrow} className="flex justify-center text-center">
+              <Eyebrow>{EYEBROW}</Eyebrow>
+            </div>
 
-            <div ref={body} className="relative mb-1 mt-7 w-full md:container md:mx-auto md:mb-0 md:mt-12">
+            <div
+              ref={body}
+              className="relative mb-1 mt-7 w-full md:container md:mx-auto md:mb-0 md:mt-12"
+            >
               <p className="sr-only">{TEXT}</p>
 
               {/* the key rebuilds the letters when the line breaks change */}

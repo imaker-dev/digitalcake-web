@@ -24,14 +24,13 @@ const spot = (e) => {
  * Fixed to the top of the page, so you can render it once in app/layout.jsx
  * and remove it from the hero.
  */
-
 const MENU = [
   ["Projects", "/projects", "Selected work and case studies"],
-  ["Services", "/services", "Design, build and launch"],
+  ["Services", "/services", "Design, create, market and deliver"],
   ["Threads", "/threads", "Notes, ideas and experiments"],
   ["Say Hello", "/contact", "Start a project with us"],
   ["About", "/about", "The people behind the pixels"],
-  ["Career", "/career", "Experience and resume"],
+  ["Career", "/career", "Join our team"],
 ];
 
 const ext = (href) =>
@@ -58,23 +57,28 @@ const Svg = ({ children, size = 20 }) => (
 const SOCIALS = [
   {
     label: "LinkedIn",
-    href: "https://linkedin.com/in/",
+    href: SITE_CONFIG.social.linkedin,
     icon: LinkedIn,
     size: 18,
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/",
+    href: SITE_CONFIG.social.instagram,
     icon: Instagram,
     size: 20,
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/910000000000",
+    href: `https://wa.me/${SITE_CONFIG.contact.whatsapp}`,
     icon: WhatsApp,
     size: 20,
   },
-  { label: "Call", href: "tel:+910000000000", icon: Phone, size: 18 },
+  ...SITE_CONFIG.contact.mobileNumbers.map((number, index) => ({
+    label: index === 0 ? "Call (Primary)" : "Call (Secondary)",
+    href: `tel:${number.replace(/\s/g, "")}`,
+    icon: Phone,
+    size: 18,
+  })),
 ];
 
 export default function Navbar() {

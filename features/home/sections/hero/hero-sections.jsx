@@ -8,6 +8,8 @@ import Link from "next/link";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { Instagram, LinkedIn, WhatsApp } from "@/app/icons/social";
 import PageWrapper from "@/features/layout/page-wrapper";
+import { Eyebrow } from "@/features/layout/section-header";
+import { SITE_CONFIG } from "@/config/site";
 gsap.registerPlugin(useGSAP);
 
 // three.js only loads in the browser, in its own chunk
@@ -25,29 +27,30 @@ const CONTENT = {
 const SOCIALS = [
   {
     label: "Instagram",
-    href: "https://instagram.com/",
+    href: SITE_CONFIG.social.instagram,
     icon: Instagram,
     size: 21,
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com/",
+    href: SITE_CONFIG.social.linkedin,
     icon: LinkedIn,
     size: 19,
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/910000000000",
+    href: `https://wa.me/${SITE_CONFIG.contact.whatsapp}`,
     icon: WhatsApp,
     size: 22,
   },
-  {
-    label: "Call us",
-    href: "tel:+910000000000",
+  ...SITE_CONFIG.contact.mobileNumbers.map((number, index) => ({
+    label: index === 0 ? "Call us" : "Call us (2)",
+    href: `tel:${number.replace(/\s/g, "")}`,
     icon: Phone,
     size: 20,
-  },
-];
+  })),
+].filter((item) => item.href);
+
 
 // floating pixels around the mascot (l / t are % of the mascot stage)
 // colors are full Tailwind class names so Tailwind can see them
@@ -426,14 +429,16 @@ const HeroSection = () => {
             );
           })}
         </nav>
-        
-        <span
+
+        <Eyebrow animate={false}>{CONTENT.eyebrow}</Eyebrow>
+
+        {/* <span
           data-eyebrow
           className="inline-flex items-center gap-2 self-start rounded-full bg-white/60 px-3 py-1.5 text-[0.75rem] font-medium tracking-wide backdrop-blur ring-1 ring-black/5 sm:px-3.5 sm:text-[0.8rem]"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-secondary-700" />
           {CONTENT.eyebrow}
-        </span>
+        </span> */}
 
         {/* size follows both width AND height, so it fits phones and short laptop screens too */}
         <h1 className="mt-4 text-[clamp(1.75rem,min(7.4vw,8.2vh),4.5rem)] font-semibold leading-[1.06] tracking-[-0.035em] sm:mt-5 sm:leading-[1.04]">

@@ -5,6 +5,7 @@ import { Lightbulb, Search, Sparkles, Target, Workflow } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SectionHeader from "@/features/layout/section-header";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -51,9 +52,8 @@ export default function HowWeThink() {
     <section ref={root} className="flex min-h-svh items-center overflow-hidden bg-tertiary-100 px-5 py-20 text-primary-500">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
         <div className="text-center md:text-left">
-          <h2 className="text-5xl font-black tracking-tighter md:text-7xl">
-            How we <span className="italic text-secondary-600">think</span>
-          </h2>
+
+          <SectionHeader title={'How we think'} highlight={'think'}/>
 
           <ol className="mt-6 grid md:mt-10">
             {IDEAS.map(({ text }, i) => (
