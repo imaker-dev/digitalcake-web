@@ -28,7 +28,7 @@ const MENU = [
   ["Projects", "/projects", "Selected work and case studies"],
   ["Services", "/services", "Design, create, market and deliver"],
   ["Threads", "/threads", "Notes, ideas and experiments"],
-  ["Say Hello", "/contact", "Start a project with us"],
+  ["Say Hello", "/say-hello", "Start a project with us"],
   ["About", "/about", "The people behind the pixels"],
   ["Career", "/career", "Join our team"],
 ];

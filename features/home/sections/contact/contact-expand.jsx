@@ -5,12 +5,20 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import PageWrapper from "@/features/layout/page-wrapper";
-import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  LoaderCircle,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
+import { SITE_CONFIG } from "@/config/site"; // adjust to your config file
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /* ---------- content ---------- */
-const CONTENT = {
+export const CONTENT = {
   collapsed: {
     before: "Let’s build something",
     highlight: "great together.",
@@ -20,7 +28,6 @@ const CONTENT = {
     before: "Start a",
     highlight: "project",
     text: "Tell us a little about what you’re building. We usually reply within one working day.",
-    email: "hello@yourdomain.com",
   },
   services: ["Design", "Create", "Innovate", "Market", "Manage", "Deliver"],
 };
@@ -36,6 +43,14 @@ const labelBase =
 
 const roundBtn =
   "flex h-24 w-24 items-center justify-center rounded-full bg-secondary-500 text-sm font-semibold tracking-wide text-primary-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
+
+// on white, point the light text colours at dark theme colours
+const LIGHT =
+  "[--color-tertiary-50:var(--color-primary-900)] [--color-tertiary-100:var(--color-primary-500)] [--color-tertiary-500:var(--color-secondary-700)]";
+
+const ICON_DOT =
+  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-tertiary-100/30";
+const CONTACT_LINK = "transition-colors hover:text-secondary-500";
 
 /* ---------- form field ---------- */
 function Field({
@@ -139,7 +154,8 @@ const prefersReduced = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- section ---------- */
-export default function ContactExpand({ onSubmit }) {
+// alwaysOpen: show the form straight away, with no expand or close
+export default function ContactExpand({ onSubmit, alwaysOpen = false }) {
   const root = useRef(null);
   const cardRef = useRef(null);
   const collapsedRef = useRef(null);
@@ -148,7 +164,7 @@ export default function ContactExpand({ onSubmit }) {
   const closeBtn = useRef(null);
 
   const busy = useRef(false);
-  const openRef = useRef(false);
+  const openRef = useRef(false); // stays false when alwaysOpen, so Escape does nothing
   const closeFnRef = useRef(null);
 
   const [open, setOpen] = useState(false);
@@ -156,12 +172,14 @@ export default function ContactExpand({ onSubmit }) {
 
   const { contextSafe } = useGSAP(
     () => {
-      gsap.set(closeBtn.current, {
-        xPercent: -50,
-        scale: 0,
-        opacity: 0,
-        pointerEvents: "none",
-      });
+      if (closeBtn.current) {
+        gsap.set(closeBtn.current, {
+          xPercent: -50,
+          scale: 0,
+          opacity: 0,
+          pointerEvents: "none",
+        });
+      }
 
       if (prefersReduced()) return;
 
@@ -328,90 +346,143 @@ export default function ContactExpand({ onSubmit }) {
           : "Start a project";
 
   return (
-    <PageWrapper className="bg-tertiary-50">
+    <PageWrapper className={alwaysOpen ? "bg-white !pt-0" : "bg-tertiary-50"}>
       <div ref={root}>
         {/* mb-12 leaves room for the Close button that hangs below the card */}
-        <div data-shell className="relative mb-12">
+        <div data-shell className={`relative ${alwaysOpen ? "" : "mb-12"}`}>
           <div
             ref={cardRef}
-            className="relative overflow-hidden rounded-[2rem] bg-linear-to-br from-primary-700 via-primary-500 to-primary-800 text-tertiary-50 shadow-[0_40px_90px_-30px] shadow-primary-500/55"
+            className={
+              alwaysOpen
+                ? "relative bg-white text-primary-900"
+                : "relative overflow-hidden rounded-[2rem] bg-linear-to-br from-primary-700 via-primary-500 to-primary-800 text-tertiary-50 shadow-[0_40px_90px_-30px] shadow-primary-500/55"
+            }
           >
-            <div className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full bg-secondary-500/25 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-quaternary-500/25 blur-3xl" />
-            <div className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-tertiary-100/15" />
+            {!alwaysOpen && (
+              <>
+                <div className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full bg-secondary-500/25 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-quaternary-500/25 blur-3xl" />
+                <div className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-tertiary-100/15" />
 
-            {/* brand pixel motif */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-7 top-7 hidden sm:block"
-            >
-              <span className="absolute right-0 top-0 block h-3 w-3 bg-tertiary-500/45" />
-              <span className="absolute right-[1.1rem] top-[1.1rem] block h-2.5 w-2.5 bg-tertiary-500/30" />
-              <span className="absolute right-[2.1rem] top-[2.1rem] block h-2 w-2 bg-tertiary-500/20" />
-            </div>
+                {/* brand pixel motif */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-7 top-7 hidden sm:block"
+                >
+                  <span className="absolute right-0 top-0 block h-3 w-3 bg-tertiary-500/45" />
+                  <span className="absolute right-[1.1rem] top-[1.1rem] block h-2.5 w-2.5 bg-tertiary-500/30" />
+                  <span className="absolute right-[2.1rem] top-[2.1rem] block h-2 w-2 bg-tertiary-500/20" />
+                </div>
+              </>
+            )}
 
             {/* ---------- collapsed ---------- */}
-            <div
-              ref={collapsedRef}
-              className="relative z-10 flex flex-col items-center gap-8 px-7 py-12 text-center sm:px-12 sm:py-14 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:px-14 lg:py-16 lg:text-left"
-            >
-              <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-tertiary-50 sm:text-5xl lg:text-[clamp(2.6rem,3.6vw,3.5rem)]">
-                {CONTENT.collapsed.before}{" "}
-                <span className="text-tertiary-500">
-                  {CONTENT.collapsed.highlight}
-                </span>
-              </h2>
+            {!alwaysOpen && (
+              <div
+                ref={collapsedRef}
+                className="relative z-10 flex flex-col items-center gap-8 px-7 py-12 text-center sm:px-12 sm:py-14 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:px-14 lg:py-16 lg:text-left"
+              >
+                <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-tertiary-50 sm:text-5xl lg:text-[clamp(2.6rem,3.6vw,3.5rem)]">
+                  {CONTENT.collapsed.before} {CONTENT.collapsed.highlight}
+                </h2>
 
-              <div className="relative shrink-0 lg:justify-self-center">
-                <span className="absolute inset-0 animate-ping rounded-full bg-secondary-500/35 [animation-duration:2.6s] motion-reduce:animate-none" />
-                <button
-                  ref={expandBtn}
-                  type="button"
-                  onClick={openPanel}
-                  aria-expanded={open}
-                  aria-controls="contact-form-panel"
-                  className={`${roundBtn} relative shadow-[0_16px_40px_-12px] shadow-primary-950/50 transition-transform duration-300 hover:scale-110 focus-visible:outline-tertiary-50 active:scale-95 sm:h-28 sm:w-28`}
-                >
-                  Expand
-                </button>
+                <div className="relative shrink-0 lg:justify-self-center">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-secondary-500/35 [animation-duration:2.6s] motion-reduce:animate-none" />
+                  <button
+                    ref={expandBtn}
+                    type="button"
+                    onClick={openPanel}
+                    aria-expanded={open}
+                    aria-controls="contact-form-panel"
+                    className={`${roundBtn} relative shadow-[0_16px_40px_-12px] shadow-primary-950/50 transition-transform duration-300 hover:scale-110 focus-visible:outline-tertiary-50 active:scale-95 sm:h-28 sm:w-28`}
+                  >
+                    Expand
+                  </button>
+                </div>
+
+                <p className="max-w-sm text-base leading-relaxed text-tertiary-100/80 sm:text-lg lg:justify-self-end">
+                  {CONTENT.collapsed.text}
+                </p>
               </div>
-
-              <p className="max-w-sm text-base leading-relaxed text-tertiary-100/80 sm:text-lg lg:justify-self-end">
-                {CONTENT.collapsed.text}
-              </p>
-            </div>
+            )}
 
             {/* ---------- expanded ---------- */}
             <div
               ref={expandedRef}
               id="contact-form-panel"
-              style={{ display: "none" }}
-              className="relative z-10 px-7 pb-24 pt-12 sm:px-12 md:px-14 md:pb-28 md:pt-16"
+              style={{ display: alwaysOpen ? undefined : "none" }}
+              className={`relative z-10 ${alwaysOpen ? "pb-12 pt-0 md:pb-20" : "px-7 pb-24 pt-12 sm:px-12 md:px-14 md:pb-28 md:pt-16"}`}
             >
               <div className="grid gap-10 md:grid-cols-5 md:gap-16">
-                <div data-item className="md:col-span-2">
+                <div
+                  data-item
+                  className={`md:col-span-2 ${alwaysOpen ? LIGHT : ""}`}
+                >
                   <h2 className="text-5xl font-semibold leading-[1.02] tracking-tight text-tertiary-50 md:text-6xl lg:text-7xl">
-                    {CONTENT.form.before}{" "}
-                    <span className="text-tertiary-500">
-                      {CONTENT.form.highlight}
-                    </span>
+                    {CONTENT.form.before} {CONTENT.form.highlight}
                   </h2>
                   <p className="mt-6 max-w-sm text-base leading-relaxed text-tertiary-100/75">
                     {CONTENT.form.text}
                   </p>
-                  <a
-                    href={`mailto:${CONTENT.form.email}`}
-                    className="mt-8 inline-block border-b border-tertiary-100/40 pb-1 text-base text-tertiary-50 transition-colors hover:border-tertiary-500 hover:text-tertiary-500"
-                  >
-                    {CONTENT.form.email}
-                  </a>
+                  <address className="mt-8 space-y-4 text-base not-italic text-tertiary-50">
+                    <div className="flex items-start gap-4">
+                      <span aria-hidden="true" className={ICON_DOT}>
+                        <Mail className="h-4 w-4" />
+                      </span>
+                      <a
+                        href={`mailto:${SITE_CONFIG.contact.email}`}
+                        className={`${CONTACT_LINK} min-w-0 break-words pt-2`}
+                      >
+                        {SITE_CONFIG.contact.email}
+                      </a>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <span
+                        aria-hidden="true"
+                        className={`${ICON_DOT} shrink-0`}
+                      >
+                        <Phone className="h-4 w-4" />
+                      </span>
+
+                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1">
+                        {SITE_CONFIG.contact.mobileNumbers.map((number, i) => (
+                          <span key={number} className="whitespace-nowrap">
+                            <a
+                              href={`tel:${number.replace(/\s/g, "")}`}
+                              className={CONTACT_LINK}
+                            >
+                              {number}
+                            </a>
+                            {i < SITE_CONFIG.contact.mobileNumbers.length - 1 &&
+                              ","}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-4">
+                      <span aria-hidden="true" className={ICON_DOT}>
+                        <MapPin className="h-4 w-4" />
+                      </span>
+                      <a
+                        href={SITE_CONFIG.address.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${CONTACT_LINK} max-w-xs pt-2 leading-relaxed`}
+                      >
+                        {SITE_CONFIG.address.full}
+                      </a>
+                    </div>
+                  </address>
                 </div>
 
                 <form
                   onSubmit={handleSubmit}
                   className="space-y-6 md:col-span-3"
                 >
-                  <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                  <div
+                    className={`grid gap-x-8 gap-y-7 sm:grid-cols-2 ${alwaysOpen ? `${LIGHT} [&_option]:bg-white` : ""}`}
+                  >
                     <Field label="Name" name="name" required />
                     <Field label="Business name" name="businessName" />
                     <Field label="Phone" name="phone" type="tel" />
@@ -433,7 +504,7 @@ export default function ContactExpand({ onSubmit }) {
 
                   <label
                     data-item
-                    className="group flex cursor-pointer items-center gap-3 pt-2 text-sm leading-relaxed text-tertiary-100/75 transition-colors duration-200 hover:text-tertiary-50"
+                    className={`group flex cursor-pointer items-center gap-3 pt-2 text-sm leading-relaxed text-tertiary-100/75 transition-colors duration-200 hover:text-tertiary-50 ${alwaysOpen ? LIGHT : ""}`}
                   >
                     <span className="relative flex h-[18px] w-[18px] shrink-0 items-center justify-center">
                       <input
@@ -490,15 +561,17 @@ export default function ContactExpand({ onSubmit }) {
           </div>
 
           {/* close button sits on the bottom edge, outside the clipped card */}
-          <button
-            ref={closeBtn}
-            type="button"
-            onClick={closePanel}
-            aria-label="Close contact form"
-            className={`${roundBtn} absolute -bottom-12 left-1/2 z-20 shadow-[0_16px_40px_-12px] shadow-primary-500/70 transition-[background-color] duration-300 hover:bg-secondary-400 focus-visible:outline-primary-500`}
-          >
-            Close
-          </button>
+          {!alwaysOpen && (
+            <button
+              ref={closeBtn}
+              type="button"
+              onClick={closePanel}
+              aria-label="Close contact form"
+              className={`${roundBtn} absolute -bottom-12 left-1/2 z-20 shadow-[0_16px_40px_-12px] shadow-primary-500/70 transition-[background-color] duration-300 hover:bg-secondary-400 focus-visible:outline-primary-500`}
+            >
+              Close
+            </button>
+          )}
         </div>
       </div>
     </PageWrapper>

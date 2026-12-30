@@ -158,7 +158,7 @@ export default function WorkAreas() {
   );
 
   return (
-    <section ref={root}>
+    <div ref={root}>
       <PageWrapper
         className="overflow-hidden bg-tertiary-100 text-primary-900 md:min-h-svh"
         containerClassName="flex flex-col justify-center"
@@ -247,6 +247,6 @@ export default function WorkAreas() {
           })}
         </ul>
       </PageWrapper>
-    </section>
+    </div>
   );
 }
