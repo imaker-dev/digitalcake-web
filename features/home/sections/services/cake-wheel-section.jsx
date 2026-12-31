@@ -15,7 +15,6 @@ const display = Archivo_Black({ subsets: ["latin"], weight: "400" });
 const body = Outfit({ subsets: ["latin"], weight: ["400", "500", "700"] });
 
 /* ------------------------------------------------------------------ content */
-const TITLE = ["Digital Cake", "Framework"];
 const LOGO_SRC = "/Images/360/logo.svg";
 const HREF = (step) => `/services/${step.slug}`; // match this to your routes
 const RETURN_KEY = "cake-wheel:return";
@@ -26,37 +25,37 @@ const STEPS = [
     slug: "design",
     title: "Design It.",
     text: "Build the foundation.",
-    block: "/Images/360/1.svg",
+    block: "/Images/360/1.webp",
   },
   {
     slug: "create",
     title: "Create It.",
     text: "Tell the story.",
-    block: "/Images/360/2.svg",
+    block: "/Images/360/2.webp",
   },
   {
     slug: "innovate",
     title: "Innovate It.",
     text: "Stay ahead.",
-    block: "/Images/360/3.svg",
+    block: "/Images/360/3.webp",
   },
   {
     slug: "market",
     title: "Market It.",
     text: "Reach the audience.",
-    block: "/Images/360/4.svg",
+    block: "/Images/360/4.webp",
   },
   {
     slug: "manage",
     title: "Manage It.",
     text: "Keep it running.",
-    block: "/Images/360/5.svg",
+    block: "/Images/360/5.webp",
   },
   {
     slug: "deliver",
     title: "Deliver It.",
     text: "Bring it to life.",
-    block: "/Images/360/6.svg",
+    block: "/Images/360/6.webp",
   },
 ];
 
@@ -79,17 +78,17 @@ const TARGETS = [
   [305, 296],
 ];
 
-const BG = "#f1e8e4";
-const DARK = "#4a3835";
-const MAUVE = "#a5766a";
-const MUTED = "#6d5652";
+/* ------------------------------------------------------------------- colors */
+// a theme token blended with white, for the soft shades of the hub
+const tint = (token, amount) =>
+  `color-mix(in oklab, var(--color-${token}) ${amount}%, white)`;
 
 /* ------------------------------------------------------------- motion tuning */
 const SCROLL_END = 0.97; // the turn completes here, then holds
 const LEAD = 8;
 const LIFT = 10;
 const HOVER = 12;
-const DIM = 0.55;
+const DIM = 0.6;
 
 /* ----------------------------------------------------------------- geometry */
 const VB = { x: -70, w: 1240, h: 620 };
@@ -100,7 +99,7 @@ const K = 0.76;
 const R = 250;
 const R0 = 86;
 const HUB = 74;
-const RING = { rx: 330, ry: 285, cy: 300 };
+const RING = { rx: 318, ry: 262, cy: 292 };
 const PHI0 = -75;
 
 const rad = (d) => (d * Math.PI) / 180;
@@ -129,6 +128,8 @@ const hitArea = (a0, a1) => {
 };
 
 const MID = STEPS.map((_, k) => -30 + 60 * k);
+// scroll value (0 to 1) at which each step is revealed
+const STARTS = MID.map((m) => (m - LEAD - PHI0) / 360);
 const SPOTS = [
   { side: "L", y: 92 },
   { side: "R", y: 92 },
@@ -147,6 +148,7 @@ const SLICES = STEPS.map((step, k) => {
   const elbow = tx + (side === "L" ? -45 : 45);
   return {
     ...step,
+    name: step.title.split(" ")[0],
     side,
     dot: [DOT_X[side], y],
     line: `M${DOT_X[side]} ${y}H${elbow}L${tx} ${ty}`,
@@ -187,7 +189,8 @@ export default function CakeWheelSection() {
   const dotEls = useRef([]);
   const labelEls = useRef([]);
   const capEls = useRef([]);
-  const pipEls = useRef([]);
+  const barEls = useRef([]);
+  const nameEls = useRef([]);
   const hubEl = useRef(null);
   const logoEl = useRef(null);
   const pulseEl = useRef(null);
@@ -224,7 +227,6 @@ export default function CakeWheelSection() {
       const on = SLICES.map(() => false);
       let shown = -2;
       let instant = false;
-      let ptrScale = 1;
       let back = false;
       let frame = 0;
       try {
@@ -323,10 +325,10 @@ export default function CakeWheelSection() {
             overwrite: "auto",
           }),
         );
-        pipEls.current.forEach((el, i) =>
+        nameEls.current.forEach((el, i) =>
           gsap.to(el, {
-            backgroundColor: i <= last ? MAUVE : "rgba(74,56,53,.18)",
-            scale: i === last ? 1.5 : 1,
+            opacity: i === last ? 1 : i < last ? 0.7 : 0.4,
+            y: i === last ? -1 : 0,
             duration: D(0.3),
             overwrite: "auto",
           }),
@@ -336,7 +338,7 @@ export default function CakeWheelSection() {
       const render = () => {
         const phi = PHI0 + 360 * s.t;
         ringFill.current.style.strokeDashoffset = String(1 - s.t);
-        ringFill.current.style.opacity = s.t > 0.004 ? "1" : "0";
+        ringFill.current.style.visibility = s.t > 0.004 ? "visible" : "hidden";
         const [x, y] = ringPt(phi);
         const ang = deg(
           Math.atan2(
@@ -346,8 +348,19 @@ export default function CakeWheelSection() {
         );
         pointer.current.setAttribute(
           "transform",
-          `translate(${x} ${y}) rotate(${ang}) scale(${ptrScale})`,
+          `translate(${x} ${y}) rotate(${ang})`,
         );
+
+        // phone progress bar: a segment is full when its step is revealed
+        barEls.current.forEach((el, k) => {
+          const from = k ? STARTS[k - 1] : 0;
+          const fill = gsap.utils.clamp(
+            0,
+            1,
+            (s.t - from) / (STARTS[k] - from),
+          );
+          el.style.transform = `scaleX(${fill})`;
+        });
 
         let last = -1;
         MID.forEach((m, k) => {
@@ -418,14 +431,6 @@ export default function CakeWheelSection() {
         });
       };
 
-      // phones get a bigger pointer
-      mm.add("(max-width: 767px)", () => {
-        ptrScale = 1.2;
-        return () => {
-          ptrScale = 1;
-        };
-      });
-
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         reset();
         const target = (p) =>
@@ -471,18 +476,16 @@ export default function CakeWheelSection() {
     <section
       ref={wrap}
       data-ready="false"
-      className={`${body.className} group relative h-[420svh] motion-reduce:h-auto`}
-      style={{ background: BG, color: DARK }}
+      className={`${body.className} group relative h-[420svh] bg-[color-mix(in_oklab,var(--color-secondary)_10%,white)] text-primary motion-reduce:h-auto`}
     >
       <div className="sticky top-0 flex h-dvh flex-col items-center overflow-hidden px-4 pt-20 max-md:justify-between max-md:pb-4 md:h-svh md:min-h-[36rem] md:pt-[4svh] motion-reduce:static motion-reduce:py-16">
         <SectionHeader
           align="center"
           title="Digital Cake Framework"
           highlight="Framework"
-         
         />
 
-        <div className="relative mt-3 aspect-[524/490] w-[min(calc(100%+1.5rem),calc((100svh-22.5rem)*1.07))] shrink-0 md:mt-[2svh] md:aspect-[1240/620] md:w-[min(100%,calc((100svh-10rem)*2))]">
+        <div className="relative mt-3 aspect-[524/490] w-[min(calc(100%+1.5rem),calc((100svh-23.5rem)*1.07))] shrink-0 md:mt-[2svh] md:aspect-[1240/620] md:w-[min(100%,calc((100svh-10rem)*2))]">
           {/* one stage for every layer. On phones it is enlarged and shifted to crop the sides */}
           <div className="absolute left-[-67.557%] top-[-8.163%] h-[126.53%] w-[236.64%] md:left-0 md:top-0 md:h-full md:w-full">
             {/* slices: plain images, so moving them never repaints the artwork */}
@@ -505,8 +508,16 @@ export default function CakeWheelSection() {
             <svg viewBox={FULL_VB} aria-hidden="true" className={LAYER}>
               <defs>
                 <radialGradient id="cw-hub-shadow">
-                  <stop offset=".55" stopColor={DARK} stopOpacity=".3" />
-                  <stop offset="1" stopColor={DARK} stopOpacity="0" />
+                  <stop
+                    offset=".55"
+                    style={{ stopColor: "var(--color-primary)" }}
+                    stopOpacity=".22"
+                  />
+                  <stop
+                    offset="1"
+                    style={{ stopColor: "var(--color-primary)" }}
+                    stopOpacity="0"
+                  />
                 </radialGradient>
               </defs>
               <g transform={`translate(0 ${-LIFT})`}>
@@ -526,28 +537,28 @@ export default function CakeWheelSection() {
                   rx={HUB}
                   ry={HUB * K}
                   fill="none"
-                  stroke="#d49a99"
+                  className="stroke-secondary"
                   strokeWidth="3"
                   style={{ opacity: 0 }}
                 />
                 <g ref={hubEl}>
                   <path
                     d={`M${CX - HUB} ${CY}v12a${HUB} ${HUB * K} 0 0 0 ${HUB * 2} 0v-12z`}
-                    fill="#d9c6c2"
+                    style={{ fill: tint("secondary", 45) }}
                   />
                   <ellipse
                     cx={CX}
                     cy={CY}
                     rx={HUB}
                     ry={HUB * K}
-                    fill="#efe0dc"
+                    style={{ fill: tint("secondary", 22) }}
                   />
                   <ellipse
                     cx={CX}
                     cy={CY}
                     rx={HUB - 8}
                     ry={(HUB - 8) * K}
-                    fill="#fffaf6"
+                    className="fill-white"
                   />
                   <image
                     ref={logoEl}
@@ -577,8 +588,8 @@ export default function CakeWheelSection() {
                     d={sl.line}
                     pathLength="1"
                     fill="none"
-                    stroke={DARK}
-                    strokeWidth="1.6"
+                    className="stroke-primary/70"
+                    strokeWidth="1.3"
                     strokeLinejoin="round"
                     strokeDasharray="1 1"
                     strokeDashoffset="1"
@@ -588,95 +599,85 @@ export default function CakeWheelSection() {
                       dotEls.current[k] = el;
                     }}
                   >
-                    <circle cx={sl.dot[0]} cy={sl.dot[1]} r="15" fill="#fff" />
                     <circle
                       cx={sl.dot[0]}
                       cy={sl.dot[1]}
-                      r="10"
-                      fill="#b793ad"
+                      r="14"
+                      className="fill-white stroke-quaternary/40"
+                    />
+                    <circle
+                      cx={sl.dot[0]}
+                      cy={sl.dot[1]}
+                      r="8"
+                      className="fill-quaternary"
                     />
                   </g>
                 </g>
               ))}
             </svg>
 
-            {/* ring track: never changes, hidden on phones */}
-            <svg
-              viewBox={FULL_VB}
-              aria-hidden="true"
-              className={`${LAYER} hidden md:block`}
-            >
-              <path
-                d={RING_PATH}
-                fill="none"
-                stroke="#dccdd8"
-                strokeWidth="6"
-                strokeLinecap="round"
-                className="md:[stroke-dasharray:0.1_9] md:[stroke-width:2.5] md:[stroke:#b89ba6]"
-              />
-            </svg>
-
-            {/* ring progress and pointer: the only layer redrawn on every frame, hidden on phones */}
-            <svg
-              viewBox={FULL_VB}
-              aria-hidden="true"
-              className={`${LAYER} hidden will-change-transform md:block`}
-            >
-              <defs>
-                <linearGradient
-                  id="cw-ring"
-                  gradientUnits="userSpaceOnUse"
-                  x1="220"
-                  y1="0"
-                  x2="880"
-                  y2="600"
-                >
-                  <stop offset="0" stopColor="#d9a7a0" />
-                  <stop offset=".5" stopColor={MAUVE} />
-                  <stop offset="1" stopColor="#a98cab" />
-                </linearGradient>
-              </defs>
-              <path
-                ref={ringFill}
-                d={RING_PATH}
-                pathLength="1"
-                fill="none"
-                stroke="#d49a99"
-                strokeWidth="6"
-                className="md:[stroke-width:2.5] md:[stroke:url(#cw-ring)]"
-                strokeLinecap="round"
-                strokeDasharray="1 1"
-                strokeDashoffset="1"
-                style={{ opacity: 0 }}
-              />
-              <g ref={pointer}>
-                <polygon
-                  className="md:hidden"
-                  points="17,0 -11,-12 -11,12"
-                  fill={MAUVE}
-                  stroke="#fff"
-                  strokeWidth="2.5"
-                  strokeLinejoin="round"
+            {/* progress ring. Hidden on phones */}
+            <div className="pointer-events-none absolute inset-0 hidden md:block">
+              {/* track: never changes */}
+              <svg viewBox={FULL_VB} aria-hidden="true" className={LAYER}>
+                <path
+                  d={RING_PATH}
+                  fill="none"
+                  className="stroke-primary/10"
+                  strokeWidth="1.5"
                 />
-                <g className="hidden md:inline">
-                  <circle r="19" fill={MAUVE} opacity=".14" />
+              </svg>
+
+              {/* progress: the only layer redrawn on every frame */}
+              <svg
+                viewBox={FULL_VB}
+                aria-hidden="true"
+                className={`${LAYER} will-change-transform`}
+              >
+                <defs>
+                  <linearGradient
+                    id="cw-ring"
+                    gradientUnits="userSpaceOnUse"
+                    x1="220"
+                    y1="0"
+                    x2="880"
+                    y2="600"
+                  >
+                    <stop
+                      offset="0"
+                      style={{ stopColor: "var(--color-tertiary)" }}
+                    />
+                    <stop
+                      offset=".5"
+                      style={{ stopColor: "var(--color-secondary)" }}
+                    />
+                    <stop
+                      offset="1"
+                      style={{ stopColor: "var(--color-quaternary)" }}
+                    />
+                  </linearGradient>
+                </defs>
+                <path
+                  ref={ringFill}
+                  d={RING_PATH}
+                  pathLength="1"
+                  fill="none"
+                  stroke="url(#cw-ring)"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeDasharray="1 1"
+                  strokeDashoffset="1"
+                />
+                <g ref={pointer}>
+                  <circle r="12" className="fill-secondary/20" />
                   <circle
-                    r="12"
-                    fill="#fffaf6"
-                    stroke={MAUVE}
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M-3 -5L4 0L-3 5"
-                    fill="none"
-                    stroke={DARK}
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    r="6"
+                    className="fill-white stroke-primary"
+                    strokeWidth="2.5"
                   />
                 </g>
-              </g>
-            </svg>
+              </svg>
+            </div>
 
             {/* click and hover areas */}
             <svg viewBox={FULL_VB} aria-hidden="true" className={LAYER}>
@@ -718,10 +719,7 @@ export default function CakeWheelSection() {
                 <span className="block text-[length:clamp(0.78rem,1.6vw,1.5rem)] font-bold uppercase leading-tight">
                   {sl.title}
                 </span>
-                <span
-                  className="mt-0.5 block text-[length:clamp(0.68rem,1.25vw,1.15rem)] leading-snug"
-                  style={{ color: MUTED }}
-                >
+                <span className="mt-0.5 block text-[length:clamp(0.68rem,1.25vw,1.15rem)] leading-snug text-primary/75">
                   {sl.text}
                 </span>
               </Link>
@@ -729,71 +727,72 @@ export default function CakeWheelSection() {
           ))}
         </div>
 
-        {/* phones: one card for the current step */}
-        <div className="relative mt-2 h-40 w-full max-w-sm shrink-0 rounded-3xl border border-white/80 bg-white/60 text-center shadow-[0_14px_34px_-18px_rgba(74,56,53,.45)] md:hidden">
-          <div ref={introEl} className="absolute inset-x-6 top-8">
-            <p
-              className={`${display.className} text-xl uppercase leading-tight`}
-            >
-              Six layers, one cake
-            </p>
-            <p className="mt-2 text-sm" style={{ color: MUTED }}>
-              Scroll to reveal each step.
-            </p>
+        {/* phones: progress bar and one card for the current step */}
+        <div className="mt-2 w-full max-w-sm shrink-0 rounded-3xl border border-primary/10 bg-white p-3 text-center shadow-xl shadow-primary/10 md:hidden">
+          <div className="grid grid-cols-6 gap-1" aria-hidden="true">
+            {SLICES.map((sl, k) => (
+              <div key={k}>
+                <span className="block h-1.5 overflow-hidden rounded-full bg-primary/10">
+                  <span
+                    ref={(el) => {
+                      barEls.current[k] = el;
+                    }}
+                    className="block h-full w-full origin-left bg-linear-to-r from-tertiary via-secondary to-quaternary"
+                    style={{ transform: "scaleX(0)" }}
+                  />
+                </span>
+                <span
+                  ref={(el) => {
+                    nameEls.current[k] = el;
+                  }}
+                  className="mt-1.5 block text-[0.65rem] font-bold leading-none"
+                >
+                  {sl.name}
+                </span>
+              </div>
+            ))}
           </div>
-          {SLICES.map((sl, k) => (
-            <div
-              key={k}
-              ref={(el) => {
-                capEls.current[k] = el;
-              }}
-              className="invisible absolute inset-x-4 top-4"
-            >
+
+          <div className="relative mt-2 h-28">
+            <div ref={introEl} className="absolute inset-x-2 top-4">
               <p
-                className="text-[0.7rem] font-bold tracking-[0.25em]"
-                style={{ color: MAUVE }}
+                className={`${display.className} text-xl uppercase leading-tight`}
               >
-                0{k + 1} / 0{SLICES.length}
+                Six layers, one cake
               </p>
-              <p
-                className={`${display.className} mt-1 text-[1.4rem] uppercase leading-none`}
-              >
-                {sl.title}
+              <p className="mt-2 text-sm text-primary/75">
+                Scroll to reveal each step.
               </p>
-              <p className="mt-1 text-sm" style={{ color: MUTED }}>
-                {sl.text}
-              </p>
-              <Link
-                href={HREF(sl)}
-                onClick={remember}
-                className="mt-2.5 inline-block rounded-full px-5 py-2 text-sm font-bold text-white"
-                style={{ background: DARK }}
-              >
-                View service
-              </Link>
             </div>
-          ))}
-          <div
-            className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-2.5"
-            aria-hidden="true"
-          >
-            {SLICES.map((_, k) => (
-              <span
+            {SLICES.map((sl, k) => (
+              <div
                 key={k}
                 ref={(el) => {
-                  pipEls.current[k] = el;
+                  capEls.current[k] = el;
                 }}
-                className="block size-1.5 rounded-full"
-                style={{ background: "rgba(74,56,53,.18)" }}
-              />
+                className="invisible absolute inset-x-1 top-2"
+              >
+                <p
+                  className={`${display.className} text-[1.4rem] uppercase leading-none`}
+                >
+                  {sl.title}
+                </p>
+                <p className="mt-1.5 text-sm text-primary/75">{sl.text}</p>
+                <Link
+                  href={HREF(sl)}
+                  onClick={remember}
+                  className="mt-2.5 inline-block rounded-full bg-primary px-5 py-2 text-sm font-bold text-white"
+                >
+                  View service
+                </Link>
+              </div>
             ))}
           </div>
         </div>
 
         <p
           ref={hintEl}
-          className="mt-2 text-center text-sm font-medium"
-          style={{ color: MUTED }}
+          className="mt-2 text-center text-sm font-medium text-primary/75"
           aria-live="polite"
         >
           Keep scrolling
