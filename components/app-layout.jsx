@@ -1,18 +1,27 @@
-import React from 'react'
-import Navbar from '../features/layout/navbar';
-import Footer from '../features/layout/footer';
+"use client";
+
+import React from "react";
+import { usePathname } from "next/navigation";
+import Navbar from "../features/layout/navbar";
+import Footer from "../features/layout/footer";
 
 const AppLayout = ({ children }) => {
+  const pathname = usePathname();
+
   return (
     <>
-      <Navbar />
+      <div>
+        <Navbar />
+      </div>
       <main>
-        {children}
+        <div key={pathname}>{children}</div>
       </main>
-      <Footer />
+      <div>
+        <Footer />
+      </div>
       {/* <WhatsAppChat /> */}
     </>
-  )
-}
+  );
+};
 
-export default AppLayout
+export default AppLayout;
